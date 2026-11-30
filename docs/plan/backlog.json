@@ -5,7 +5,7 @@
     "builder": "Claude Code trong repo này (DEC-ENG-01). Wron không được dùng trong vòng lặp này.",
     "generated_on": "2026-10-31",
     "iteration_budget": 126,
-    "iterations_used": 75,
+    "iterations_used": 76,
     "note": "Vòng lặp chỉ bắt đầu AUTO/AUTO_PREP. HUMAN, DEVICE, INFRA luôn WAITING_HUMAN. Không dùng dữ liệu thật, không production, không thanh toán live.",
     "budget_history": [
       {
@@ -2179,12 +2179,15 @@
       "title": "Audit sản xuất đỏ (npm audit --omit=dev --audit-level=high): điều tra nguyên nhân và đường sửa; không nới cổng",
       "deps": [],
       "acceptance": [],
-      "status": "BLOCKED",
-      "attempts": 1,
-      "evidence": [],
-      "started_at": "2026-11-17T17:57:35.345Z",
-      "blocked_reason": "GHSA-fc5q-39xc-vjpf (picomatch <= 4.0.7, high) chưa có bản vá upstream; npm audit --omit=dev --audit-level=high exit 1 (27 lỗ hổng). Chờ bản vá hoặc quyết định ngoại lệ của chủ dự án (10_NEEDS_FROM_OWNER.md mục 2.8). Bằng chứng: docs/plan/evidence/DEP-AUDIT-01.md",
-      "blocked_at": "2026-11-17T17:59:04.851Z"
+      "status": "DONE",
+      "attempts": 2,
+      "evidence": [
+        "docs/plan/evidence/DEP-AUDIT-01.md",
+        "docs/plan/evidence/AUTO_RUNS/2026-11-30T1922Z.md",
+        "npm audit --omit=dev --audit-level=high exit 0 (GHSA-fc5q-39xc-vjpf withdrawn 2026-11-18); gate:local exit 0"
+      ],
+      "started_at": "2026-11-30T19:22:43.030Z",
+      "finished_at": "2026-11-30T19:23:05.757Z"
     },
     {
       "id": "MOBILE-BUNDLE-01",

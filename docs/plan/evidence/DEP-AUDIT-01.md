@@ -48,3 +48,16 @@
 - Mục "Chưa xác định" ở trên đã được đo. Bundle Android dựng được sau khi sửa Metro (xem `docs/plan/evidence/MOBILE-BUNDLE-01.md`). Sourcemap của bundle có 1084 nguồn. Không có nguồn nào từ `picomatch`, `minimatch`, `glob`, `tinyglobby`, `micromatch`, `jest-util`, `@expo/metro-config` hay `metro`. Chuỗi lỗ hổng chỉ nằm trong công cụ build, không nằm trong JS của ứng dụng.
 - Đo trên Android. iOS dùng cùng mã JS nhưng chưa được đo.
 - Cập nhật này làm rõ lựa chọn (b) ngoại lệ có thời hạn trong `10_NEEDS_FROM_OWNER.md` mục 2.8. Quyết định vẫn thuộc chủ dự án. Task này vẫn BLOCKED cho đến khi có quyết định hoặc bản vá upstream.
+
+## Cập nhật 30/11/2026 — cổng xanh trở lại (advisory rút)
+
+- Ngày đo: 30/11/2026 ~19:22 UTC · Lượt LICH30 RESUME FULL E2E trên máy Cloud Agent.
+- GitHub Advisory API (công khai): `GHSA-fc5q-39xc-vjpf` có `withdrawn_at: 2026-11-18T15:38:56Z` (cập nhật advisory `2026-11-19T16:07:41Z`). Không đổi cổng; không đổi `package.json` / lockfile trong lượt này.
+- `npm audit --omit=dev --audit-level=high` → **exit 0**. JSON: high 0, critical 0, moderate 5 (chuỗi minimatch/glob qua Expo CLI/fingerprint — dưới ngưỡng cổng).
+- `npm run verify` → exit 0; 706 pass / 1 skip; bundle 69/69; secret scan 612 files / 6 rules.
+- `npm run e2e:web` với `AFTERVIA_E2E_DESK_PORT=5174` → exit 0; 15 bước; deskPort 5174; API 8787; T17/T18/T24/T25 đạt; consoleHttp409=1 khớp transitionConflicts=1.
+- `npm run gate:local` → exit 0 (verify + audit high + e2e).
+- `npm run check:mobile-bundle` → exit 0; Android bundle 2871647 bytes, 4/4 markers.
+- CI trên HEAD gốc `02584ab` (PR #1): verify / e2e-web / groundstead-verify đều `success` (run 44143612669).
+- Điều kiện mở lại đã thỏa: cổng high xanh mà **không** nới `--omit=dev` / `--audit-level`. Task chuyển DONE.
+- Vẫn còn 5 moderate (minimatch); ngoài phạm vi cổng high. Không gọi GO phát hành.
