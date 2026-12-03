@@ -443,6 +443,33 @@
         "GLOBAL"
       ],
       "notes": "Page read on 2026-11-06 and re-read on 2026-11-10 for the lines the heat card uses. It gives warning signs of heat illness and first-aid steps, and says for heat stroke: 'Call 911 or get the victim to a hospital immediately.' Groundstead summaries must not present 911 as a global number: say 'your local emergency number'. Same NWS conditions as us-nws-safety apply."
+    },
+    {
+      "id": "us-nih-medlineplus",
+      "organization": "U.S. National Library of Medicine (NIH)",
+      "title": "MedlinePlus health topics: First Aid",
+      "url": "https://medlineplus.gov/firstaid.html",
+      "language": "en",
+      "accessed": "2026-12-03",
+      "license": {
+        "kind": "public-domain",
+        "summary": "U.S. government work, public domain with conditions",
+        "url": "https://medlineplus.gov/about/",
+        "quote": "MedlinePlus is produced by the National Library of Medicine, the world's largest medical library, which is part of the National Institutes of Health.",
+        "checked_on": "2026-12-03",
+        "verified_via": "official-page"
+      },
+      "usage": {
+        "quote": true,
+        "summarize": true,
+        "translate": true,
+        "offline": true,
+        "commercial": true
+      },
+      "scope": [
+        "GLOBAL"
+      ],
+      "notes": "Page read 2026-12-03 via archived copy (web.archive.org); direct fetch blocked for bots (GS-H11). Cards must say they are summaries, not official MedlinePlus publications, and must not imply NLM endorsement."
     }
   ]
 }

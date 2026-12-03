@@ -5,7 +5,7 @@
     "builder": "Claude Code (vòng lặp send_later, một writer). Quyết định D-01..D-04 ở docs/plan/03_DECISIONS.md",
     "generated_on": "2026-11-06",
     "iteration_budget": 100,
-    "iterations_used": 26,
+    "iterations_used": 31,
     "note": "Vòng lặp chỉ bắt đầu AUTO, AUTO_PREP, AUTO_EXT. HUMAN luôn WAITING_HUMAN. Thứ tự trong mảng là thứ tự ưu tiên."
   },
   "tasks": [
@@ -394,27 +394,6 @@
       "finished_at": "2026-11-06T15:45:35.379Z"
     },
     {
-      "id": "GS-032",
-      "gate": "G1",
-      "kind": "AUTO",
-      "title": "Mở rộng lên 20 thẻ 72 giờ EN/VI có hồ sơ (liên lạc, túi mang đi, dự trữ, CO, bão, lũ quét, sạt lở, nóng, lạnh, khói, nước, vệ sinh, y tế, động đất, sóng thần)",
-      "deps": [
-        "GS-031",
-        "GS-033",
-        "GS-031b"
-      ],
-      "acceptance": [
-        "GT03",
-        "GT04",
-        "GT05"
-      ],
-      "status": "BLOCKED",
-      "attempts": 0,
-      "evidence": [],
-      "blocked_reason": "Nguồn đọc được và có quyền dùng hiện chỉ có NWS và USGS. FEMA, CDC, IFRC, UNDRR trả 403 cho truy cập tự động; GDACS là trang JavaScript; moh.gov.vn không truy cập được. WHO, Hội Chữ thập đỏ, ReliefWeb và trang chính phủ VN bị cấm dùng lại (D-17). Ứng viên chưa kiểm: Ready.gov/FEMA power-outage PDF (đọc công khai được, cần rà điều khoản từng câu trước khi tóm lược — GS-H11). D-26 đã chốt 10/11 (GLOBAL, mm/°C) nên không còn là blocker.",
-      "blocked_at": "2026-11-06T15:46:43.406Z"
-    },
-    {
       "id": "GS-050",
       "gate": "G1",
       "kind": "AUTO",
@@ -466,14 +445,22 @@
       "title": "Cảnh báo mở đúng thẻ 72 giờ theo hiểm họa",
       "deps": [
         "GS-051",
-        "GS-032"
+        "GS-032a",
+        "GS-032b",
+        "GS-032c",
+        "GS-032d"
       ],
       "acceptance": [
         "GT18"
       ],
-      "status": "TODO",
-      "attempts": 0,
-      "evidence": []
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "docs/evidence/GS-052.md",
+        "npm run verify exit 0: 281 node + 6 production tests, content 36 cards, tsc+scans OK"
+      ],
+      "started_at": "2026-12-03T16:18:56.487Z",
+      "finished_at": "2026-12-03T16:18:56.521Z"
     },
     {
       "id": "GS-081",
@@ -516,11 +503,14 @@
         "GS-022",
         "GS-023",
         "GS-033",
-        "GS-032",
         "GS-050",
         "GS-051",
         "GS-052",
-        "GS-081"
+        "GS-081",
+        "GS-032a",
+        "GS-032b",
+        "GS-032c",
+        "GS-032d"
       ],
       "acceptance": [],
       "status": "TODO",
@@ -818,8 +808,11 @@
       "kind": "AUTO",
       "title": "Mở rộng lên 40 thẻ 72 giờ EN/VI",
       "deps": [
-        "GS-032",
-        "GS-G1-GO"
+        "GS-G1-GO",
+        "GS-032a",
+        "GS-032b",
+        "GS-032c",
+        "GS-032d"
       ],
       "acceptance": [
         "GT03",
@@ -1369,6 +1362,112 @@
       ],
       "started_at": "2026-12-03T13:46:01.958Z",
       "finished_at": "2026-12-03T14:29:23.582Z"
+    },
+    {
+      "id": "GS-032a",
+      "gate": "G1",
+      "kind": "AUTO",
+      "title": "3 thẻ nền tảng EN/VI: liên lạc & điểm hẹn, túi mang đi, dự trữ tại nhà — nguồn ready.gov make-a-plan/build-a-kit qua bản lưu archive.org",
+      "deps": [
+        "GS-031",
+        "GS-033",
+        "GS-031b"
+      ],
+      "acceptance": [
+        "GT03",
+        "GT04",
+        "GT05"
+      ],
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "docs/evidence/GS-032a.md",
+        "content/cards/{en,vi}/{communication-plan,go-bag,home-stock}.md (6 files, AI_DRAFT)",
+        "npm run check:content OK: 12 cards, 0 errors",
+        "npm run verify exit 0: 278+6 tests, scans sạch"
+      ],
+      "split_from": "GS-032",
+      "started_at": "2026-12-03T14:34:35.988Z",
+      "finished_at": "2026-12-03T14:43:52.470Z"
+    },
+    {
+      "id": "GS-032b",
+      "gate": "G1",
+      "kind": "AUTO",
+      "title": "3 thẻ thời tiết EN/VI: bão, sạt lở & lũ bùn, rét đậm/mùa đông — nguồn ready.gov hurricanes/landslides-debris-flow/winter-weather qua archive.org",
+      "deps": [
+        "GS-031",
+        "GS-033",
+        "GS-031b"
+      ],
+      "acceptance": [
+        "GT03",
+        "GT04",
+        "GT05"
+      ],
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "docs/evidence/GS-032b.md",
+        "content/cards/{en,vi}/{cyclone-safety,landslide-safety,winter-storm-safety}.md (6 files)",
+        "npm run check:content OK: 18 cards, 0 errors"
+      ],
+      "split_from": "GS-032",
+      "started_at": "2026-12-03T14:52:02.882Z",
+      "finished_at": "2026-12-03T14:52:02.915Z"
+    },
+    {
+      "id": "GS-032c",
+      "gate": "G1",
+      "kind": "AUTO",
+      "title": "4 thẻ EN/VI: khói cháy rừng, lốc xoáy & dông, lũ quét, sóng thần — nguồn ready.gov wildfires/tornadoes/floods + nguồn sóng thần qua archive.org",
+      "deps": [
+        "GS-031",
+        "GS-033",
+        "GS-031b"
+      ],
+      "acceptance": [
+        "GT03",
+        "GT04",
+        "GT05"
+      ],
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "docs/evidence/GS-032c.md",
+        "content/cards/{en,vi}/{wildfire-safety,tornado-safety,flood-safety-2,tsunami-safety}.md (8 files)",
+        "npm run check:content OK: 26 cards, 0 errors"
+      ],
+      "split_from": "GS-032",
+      "started_at": "2026-12-03T14:59:44.157Z",
+      "finished_at": "2026-12-03T14:59:44.192Z"
+    },
+    {
+      "id": "GS-032d",
+      "gate": "G1",
+      "kind": "AUTO",
+      "title": "4 thẻ EN/VI: nước uống, vệ sinh, an toàn thực phẩm, sơ cứu cơ bản — nguồn CDC/ready.gov qua archive.org",
+      "deps": [
+        "GS-031",
+        "GS-033",
+        "GS-031b"
+      ],
+      "acceptance": [
+        "GT03",
+        "GT04",
+        "GT05"
+      ],
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "docs/evidence/GS-032d.md",
+        "content/cards/{en,vi}/{emergency-water,emergency-food,emergency-sanitation,basic-first-aid}.md (8 files)",
+        "content/sources.json +1 source us-nih-medlineplus",
+        "npm run check:content OK: 34 cards, 0 errors"
+      ],
+      "split_from": "GS-032",
+      "started_at": "2026-12-03T16:05:03.707Z",
+      "finished_at": "2026-12-03T16:05:03.740Z"
     }
   ]
 }

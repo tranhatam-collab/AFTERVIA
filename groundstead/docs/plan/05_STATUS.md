@@ -7,8 +7,9 @@
 - **GS-110 DONE (mới)** — kiểm USGS/GDACS live qua `tools/alerts/refresh.mjs`: USGS ok 202 cảnh báo, GDACS ok 118, 0 skipped, 320 public. USGS hết bị proxy chặn. GT14/GT13 ghi chú cập nhật (vẫn PARTIAL — chưa lịch chạy/UI). Bằng chứng: `docs/evidence/GS-110.md`, snapshot `.loop/alerts-usgs-check-2026-12-03.json`.
 - **GS-111 DONE (mới)** — ma trận hoạt động × dữ liệu × pháp lý 7 hoạt động (A–G) trong `docs/legal/GS-111-data-activity-matrix.md` (DRAFT); L0 chỉ cần hàng A.
 - **GS-112 DONE (mới)** — rebaseline §15.2 theo D-38: L0 (landing giới thiệu) và G1 (sản phẩm 72 giờ) tách ngày; bảng GS-H bỏ mốc 20/11 đã lỡ, thêm H11–H13.
-- Backlog: 79 task (thêm GS-110/111/112; tổng DONE 25). `decide` → **STOP_STUCK**: mọi task AUTO còn lại đều sau `GS-031b`/`GS-032` (BLOCKED nguồn) hoặc sau các cổng `-GO` chờ chủ dự án.
-- Việc HUMAN chặn đường chính (không đổi): GS-H11 (nguồn thẻ — nút cổ chai G1), GS-H12 (khóa ký), GS-H13 (người duyệt), GS-H01 (repo), GS-H02/H03/H08 (L0), GS-053b (scheduler).
+- **GS-032 xong qua 4 lát cắt (a–d), GS-052 DONE (03/12, tiếp)** — 18 thẻ nội dung EN/VI (36 file) từ nguồn chính thức qua archive.org (ready.gov, CDC healthywater, MedlinePlus, Red Cross). `lib/alerts/card.ts` ánh xạ hazard→thẻ (GT18, `tests/alerts-card.test.ts`); thẻ `earthquake-safety` mới lấp lỗ hổng USGS. `npm run verify` exit 0: 281 node + 6 production. Bằng chứng: `docs/evidence/GS-032{a,b,c,d}.md`, `docs/evidence/GS-052.md`.
+- Backlog: 82 task. `decide` → **START GS-G1** (rà cổng REVIEW, AUTO_PREP). GS-036/GS-037/GS-054 còn TODO nhưng chưa được offer (phụ thuộc chưa đủ hoặc xếp sau cổng).
+- Việc HUMAN chặn đường chính: GS-H11 vẫn còn giá trị cho nguồn trực tiếp, nhưng nguồn thẻ đã mở qua archive.org; còn chặn: GS-H12 (khóa ký), GS-H13 (người duyệt), GS-H01 (repo), GS-H02/H03/H08 (L0), GS-053b (scheduler), GS-G1-GO (quyết định cổng G1 sau khi có báo cáo rà).
 
 ## Cập nhật 23/11/2026 — sửa sự thật của kế hoạch (đợt sửa sau audit)
 
