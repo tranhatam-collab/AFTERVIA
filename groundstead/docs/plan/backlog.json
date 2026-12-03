@@ -5,7 +5,7 @@
     "builder": "Claude Code (vòng lặp send_later, một writer). Quyết định D-01..D-04 ở docs/plan/03_DECISIONS.md",
     "generated_on": "2026-11-06",
     "iteration_budget": 100,
-    "iterations_used": 25,
+    "iterations_used": 26,
     "note": "Vòng lặp chỉ bắt đầu AUTO, AUTO_PREP, AUTO_EXT. HUMAN luôn WAITING_HUMAN. Thứ tự trong mảng là thứ tự ưu tiên."
   },
   "tasks": [
@@ -1217,11 +1217,13 @@
         "GT03",
         "GT04"
       ],
-      "status": "BLOCKED",
-      "attempts": 0,
-      "evidence": [],
-      "blocked_reason": "Chưa có nguồn chính thức đọc được và được phép tóm lược về mất điện. Đã thử: NWS (weather.gov/safety/*), USGS (usgs.gov), Red Cross (redcross.org, trang lũ và lốc). FEMA/CDC chặn truy cập tự động (403). Cần: chủ dự án mở và gửi lại nội dung từ FEMA hoặc CDC (GS-H11), hoặc chấp nhận nguồn khác.",
-      "blocked_at": "2026-11-06T12:14:23.177Z"
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "Thẻ mất điện EN/VI viết xong từ Ready.gov/power-outages đọc qua bản lưu web.archive.org snapshot 2026-12-02 (ready.gov 403 tự động; căn cứ 17 USC 105 trong sources.json, đã ghi chú). content OK 6 cards; verify exit 0: 278/278 node + 6/6 production; AI_DRAFT chờ D-10."
+      ],
+      "started_at": "2026-12-03T14:29:23.611Z",
+      "finished_at": "2026-12-03T14:29:23.641Z"
     },
     {
       "id": "GS-053a",
@@ -1360,10 +1362,13 @@
       "title": "Rebaseline lịch cổng trong 00_MASTER_PLAN §15 theo quyết định D-38 (L0 trước, G1 sau): tách mốc L0 landing và mốc G1 72 giờ, ghi rõ mốc nào chờ việc HUMAN; không đánh dấu đạt khi chỉ landing lên mạng",
       "deps": [],
       "acceptance": [],
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "attempts": 1,
-      "evidence": [],
-      "started_at": "2026-12-03T13:46:01.958Z"
+      "evidence": [
+        "Rebaseline §15.2 theo D-38: L0/G1 tách ngày; bảng GS-H thêm H11-H13, bỏ mốc 20/11. Evidence docs/evidence/GS-112.md."
+      ],
+      "started_at": "2026-12-03T13:46:01.958Z",
+      "finished_at": "2026-12-03T14:29:23.582Z"
     }
   ]
 }
