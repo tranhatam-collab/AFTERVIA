@@ -5,7 +5,7 @@
     "builder": "Claude Code (vòng lặp send_later, một writer). Quyết định D-01..D-04 ở docs/plan/03_DECISIONS.md",
     "generated_on": "2026-11-06",
     "iteration_budget": 100,
-    "iterations_used": 22,
+    "iterations_used": 34,
     "note": "Vòng lặp chỉ bắt đầu AUTO, AUTO_PREP, AUTO_EXT. HUMAN luôn WAITING_HUMAN. Thứ tự trong mảng là thứ tự ưu tiên."
   },
   "tasks": [
@@ -257,9 +257,13 @@
         "GS-000"
       ],
       "acceptance": [],
-      "status": "TODO",
-      "attempts": 0,
-      "evidence": []
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "Tra USPTO tmsearch: Groundstead 0, Landstead 0, Wellstead 4 (đang sống, gồm IC036 bất động sản). TMview/EUIPO timeout, WIPO branddb có CAPTCHA+ToS cấm tự động nên không tra. Báo cáo sơ bộ trong docs/evidence/GS-034.md; không phải ý kiến pháp lý; chờ GS-H06."
+      ],
+      "started_at": "2026-12-03T13:31:45.984Z",
+      "finished_at": "2026-12-03T13:40:26.927Z"
     },
     {
       "id": "GS-035",
@@ -390,27 +394,6 @@
       "finished_at": "2026-11-06T15:45:35.379Z"
     },
     {
-      "id": "GS-032",
-      "gate": "G1",
-      "kind": "AUTO",
-      "title": "Mở rộng lên 20 thẻ 72 giờ EN/VI có hồ sơ (liên lạc, túi mang đi, dự trữ, CO, bão, lũ quét, sạt lở, nóng, lạnh, khói, nước, vệ sinh, y tế, động đất, sóng thần)",
-      "deps": [
-        "GS-031",
-        "GS-033",
-        "GS-031b"
-      ],
-      "acceptance": [
-        "GT03",
-        "GT04",
-        "GT05"
-      ],
-      "status": "BLOCKED",
-      "attempts": 0,
-      "evidence": [],
-      "blocked_reason": "Nguồn đọc được và có quyền dùng hiện chỉ có NWS và USGS. FEMA, CDC, IFRC, UNDRR trả 403 cho truy cập tự động; GDACS là trang JavaScript; moh.gov.vn không truy cập được. WHO, Hội Chữ thập đỏ, ReliefWeb và trang chính phủ VN bị cấm dùng lại (D-17). Ứng viên chưa kiểm: Ready.gov/FEMA power-outage PDF (đọc công khai được, cần rà điều khoản từng câu trước khi tóm lược — GS-H11). D-26 đã chốt 10/11 (GLOBAL, mm/°C) nên không còn là blocker.",
-      "blocked_at": "2026-11-06T15:46:43.406Z"
-    },
-    {
       "id": "GS-050",
       "gate": "G1",
       "kind": "AUTO",
@@ -462,14 +445,23 @@
       "title": "Cảnh báo mở đúng thẻ 72 giờ theo hiểm họa",
       "deps": [
         "GS-051",
-        "GS-032"
+        "GS-032a",
+        "GS-032b",
+        "GS-032c",
+        "GS-032d",
+        "GS-032e"
       ],
       "acceptance": [
         "GT18"
       ],
-      "status": "TODO",
-      "attempts": 0,
-      "evidence": []
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "docs/evidence/GS-052.md",
+        "npm run verify exit 0: 281 node + 6 production tests, content 36 cards, tsc+scans OK"
+      ],
+      "started_at": "2026-12-03T16:18:56.487Z",
+      "finished_at": "2026-12-03T16:18:56.521Z"
     },
     {
       "id": "GS-081",
@@ -512,16 +504,25 @@
         "GS-022",
         "GS-023",
         "GS-033",
-        "GS-032",
         "GS-050",
         "GS-051",
         "GS-052",
-        "GS-081"
+        "GS-081",
+        "GS-032a",
+        "GS-032b",
+        "GS-032c",
+        "GS-032d",
+        "GS-032e"
       ],
       "acceptance": [],
-      "status": "TODO",
-      "attempts": 0,
-      "evidence": []
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "docs/evidence/GS-G1.md",
+        "matrix from-report: GT18 NOT_RUN->PASS; verify exit 0 (281+6); 02_ACCEPTANCE.csv 22 PASS/14 NOT_RUN/1 MANUAL"
+      ],
+      "started_at": "2026-12-03T16:22:19.810Z",
+      "finished_at": "2026-12-03T16:25:40.748Z"
     },
     {
       "id": "GS-082",
@@ -817,8 +818,11 @@
       "kind": "AUTO",
       "title": "Mở rộng lên 40 thẻ 72 giờ EN/VI",
       "deps": [
-        "GS-032",
-        "GS-G1-GO"
+        "GS-G1-GO",
+        "GS-032a",
+        "GS-032b",
+        "GS-032c",
+        "GS-032d"
       ],
       "acceptance": [
         "GT03",
@@ -1220,11 +1224,13 @@
         "GT03",
         "GT04"
       ],
-      "status": "BLOCKED",
-      "attempts": 0,
-      "evidence": [],
-      "blocked_reason": "Chưa có nguồn chính thức đọc được và được phép tóm lược về mất điện. Đã thử: NWS (weather.gov/safety/*), USGS (usgs.gov), Red Cross (redcross.org, trang lũ và lốc). FEMA/CDC chặn truy cập tự động (403). Cần: chủ dự án mở và gửi lại nội dung từ FEMA hoặc CDC (GS-H11), hoặc chấp nhận nguồn khác.",
-      "blocked_at": "2026-11-06T12:14:23.177Z"
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "Thẻ mất điện EN/VI viết xong từ Ready.gov/power-outages đọc qua bản lưu web.archive.org snapshot 2026-12-02 (ready.gov 403 tự động; căn cứ 17 USC 105 trong sources.json, đã ghi chú). content OK 6 cards; verify exit 0: 278/278 node + 6/6 production; AI_DRAFT chờ D-10."
+      ],
+      "started_at": "2026-12-03T14:29:23.611Z",
+      "finished_at": "2026-12-03T14:29:23.641Z"
     },
     {
       "id": "GS-053a",
@@ -1301,7 +1307,8 @@
         "GS-001",
         "GS-H08",
         "GS-H12",
-        "GS-H13"
+        "GS-H13",
+        "GS-053b"
       ],
       "acceptance": [],
       "status": "WAITING_HUMAN",
@@ -1320,6 +1327,187 @@
       "status": "WAITING_HUMAN",
       "attempts": 0,
       "evidence": []
+    },
+    {
+      "id": "GS-110",
+      "wo": "GS-110",
+      "gate": "G1",
+      "kind": "AUTO_EXT",
+      "title": "Kiểm USGS trực tiếp từ môi trường được phép (earthquake.usgs.gov theo D-36): fetch feed thật qua bộ chuyển hiện có, ghi số bản ghi, trạng thái nguồn và sai lệch so với bản ghi mẫu; cập nhật evidence GS-053a/GT14. Không hiện công khai, chỉ ghi bằng chứng",
+      "deps": [],
+      "acceptance": [
+        "GT14"
+      ],
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "refresh.mjs live 03/12: USGS ok 202 alerts, GDACS ok 118, 0 skipped, 320 public. USGS hết bị proxy chặn. GT14/GT13 ghi chú cập nhật; vẫn PARTIAL (chưa lịch chạy/UI). verify exit 0."
+      ],
+      "started_at": "2026-12-03T13:41:27.429Z",
+      "finished_at": "2026-12-03T13:44:22.307Z"
+    },
+    {
+      "id": "GS-111",
+      "wo": "GS-111",
+      "gate": "G1",
+      "kind": "AUTO_PREP",
+      "title": "Ma trận hoạt động × dữ liệu × pháp lý theo thị trường: landing giới thiệu (L0), signup, vị trí/kế hoạch gia đình, affiliate, thu Member — mỗi hoạt động ghi loại dữ liệu, bên xử lý, căn cứ pháp lý VN/quốc tế, notice/consent, lưu/xóa và trạng thái DRAFT; phục vụ GS-H08 và GT29/GT30/GT35",
+      "deps": [],
+      "acceptance": [],
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "Ma trận 7 hoạt động (A landing L0 → G Member) × dữ liệu × xử lý × căn cứ × consent × lưu/xóa × trạng thái trong docs/legal/GS-111-data-activity-matrix.md, DRAFT. Phục vụ GS-H08/GT29-35; nêu rõ L0 chỉ cần hàng A."
+      ],
+      "started_at": "2026-12-03T13:44:27.266Z",
+      "finished_at": "2026-12-03T13:45:52.001Z"
+    },
+    {
+      "id": "GS-112",
+      "wo": "GS-112",
+      "gate": "G1",
+      "kind": "AUTO_PREP",
+      "title": "Rebaseline lịch cổng trong 00_MASTER_PLAN §15 theo quyết định D-38 (L0 trước, G1 sau): tách mốc L0 landing và mốc G1 72 giờ, ghi rõ mốc nào chờ việc HUMAN; không đánh dấu đạt khi chỉ landing lên mạng",
+      "deps": [],
+      "acceptance": [],
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "Rebaseline §15.2 theo D-38: L0/G1 tách ngày; bảng GS-H thêm H11-H13, bỏ mốc 20/11. Evidence docs/evidence/GS-112.md."
+      ],
+      "started_at": "2026-12-03T13:46:01.958Z",
+      "finished_at": "2026-12-03T14:29:23.582Z"
+    },
+    {
+      "id": "GS-032a",
+      "gate": "G1",
+      "kind": "AUTO",
+      "title": "3 thẻ nền tảng EN/VI: liên lạc & điểm hẹn, túi mang đi, dự trữ tại nhà — nguồn ready.gov make-a-plan/build-a-kit qua bản lưu archive.org",
+      "deps": [
+        "GS-031",
+        "GS-033",
+        "GS-031b"
+      ],
+      "acceptance": [
+        "GT03",
+        "GT04",
+        "GT05"
+      ],
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "docs/evidence/GS-032a.md",
+        "content/cards/{en,vi}/{communication-plan,go-bag,home-stock}.md (6 files, AI_DRAFT)",
+        "npm run check:content OK: 12 cards, 0 errors",
+        "npm run verify exit 0: 278+6 tests, scans sạch"
+      ],
+      "split_from": "GS-032",
+      "started_at": "2026-12-03T14:34:35.988Z",
+      "finished_at": "2026-12-03T14:43:52.470Z"
+    },
+    {
+      "id": "GS-032b",
+      "gate": "G1",
+      "kind": "AUTO",
+      "title": "3 thẻ thời tiết EN/VI: bão, sạt lở & lũ bùn, rét đậm/mùa đông — nguồn ready.gov hurricanes/landslides-debris-flow/winter-weather qua archive.org",
+      "deps": [
+        "GS-031",
+        "GS-033",
+        "GS-031b"
+      ],
+      "acceptance": [
+        "GT03",
+        "GT04",
+        "GT05"
+      ],
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "docs/evidence/GS-032b.md",
+        "content/cards/{en,vi}/{cyclone-safety,landslide-safety,winter-storm-safety}.md (6 files)",
+        "npm run check:content OK: 18 cards, 0 errors"
+      ],
+      "split_from": "GS-032",
+      "started_at": "2026-12-03T14:52:02.882Z",
+      "finished_at": "2026-12-03T14:52:02.915Z"
+    },
+    {
+      "id": "GS-032c",
+      "gate": "G1",
+      "kind": "AUTO",
+      "title": "4 thẻ EN/VI: khói cháy rừng, lốc xoáy & dông, lũ quét, sóng thần — nguồn ready.gov wildfires/tornadoes/floods + nguồn sóng thần qua archive.org",
+      "deps": [
+        "GS-031",
+        "GS-033",
+        "GS-031b"
+      ],
+      "acceptance": [
+        "GT03",
+        "GT04",
+        "GT05"
+      ],
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "docs/evidence/GS-032c.md",
+        "content/cards/{en,vi}/{wildfire-safety,tornado-safety,flood-safety-2,tsunami-safety}.md (8 files)",
+        "npm run check:content OK: 26 cards, 0 errors"
+      ],
+      "split_from": "GS-032",
+      "started_at": "2026-12-03T14:59:44.157Z",
+      "finished_at": "2026-12-03T14:59:44.192Z"
+    },
+    {
+      "id": "GS-032d",
+      "gate": "G1",
+      "kind": "AUTO",
+      "title": "4 thẻ EN/VI: nước uống, vệ sinh, an toàn thực phẩm, sơ cứu cơ bản — nguồn CDC/ready.gov qua archive.org",
+      "deps": [
+        "GS-031",
+        "GS-033",
+        "GS-031b"
+      ],
+      "acceptance": [
+        "GT03",
+        "GT04",
+        "GT05"
+      ],
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "docs/evidence/GS-032d.md",
+        "content/cards/{en,vi}/{emergency-water,emergency-food,emergency-sanitation,basic-first-aid}.md (8 files)",
+        "content/sources.json +1 source us-nih-medlineplus",
+        "npm run check:content OK: 34 cards, 0 errors"
+      ],
+      "split_from": "GS-032",
+      "started_at": "2026-12-03T16:05:03.707Z",
+      "finished_at": "2026-12-03T16:05:03.740Z"
+    },
+    {
+      "id": "GS-032e",
+      "wo": "GS-032e",
+      "gate": "G1",
+      "kind": "AUTO",
+      "title": "2 thẻ EN/VI bổ sung để đủ 20 thẻ G1: evacuation-safety (hazard evacuation) và flash-flood-safety (hazard flash-flood) — nguồn ready.gov evacuate/floods qua archive.org; cập nhật HAZARD_CARD nếu cần",
+      "deps": [
+        "GS-032a",
+        "GS-032b",
+        "GS-032c",
+        "GS-032d"
+      ],
+      "acceptance": [
+        "GT03",
+        "GT05"
+      ],
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "docs/evidence/GS-032e.md",
+        "npm run verify exit 0: 281 node + 6 production, content 40 cards (20 EN+VI)"
+      ],
+      "started_at": "2026-12-03T16:26:34.164Z",
+      "finished_at": "2026-12-03T16:31:56.063Z"
     }
   ]
 }

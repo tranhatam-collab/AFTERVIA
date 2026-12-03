@@ -430,7 +430,7 @@ Bản A trích "NĐ 218/2026" cho dữ liệu cá nhân và TMĐT: số hiệu n
 
 ## 15. Lộ trình
 
-Ngày bắt đầu: 06/11/2026. T+14 = **20/11/2026**, T+30 = 06/12/2026, T+45 = **21/12/2026**, T+60 = 05/01/2027, T+90 = **04/02/2027**. Không qua cổng thì không mở việc của giai đoạn sau. Các mốc dưới đây là mốc kỹ thuật vòng lặp tự đạt được; mốc phụ thuộc chủ dự án được ghi rõ.
+Ngày bắt đầu: 06/11/2026. Các mốc gốc: T+14 = 20/11/2026, T+30 = 06/12/2026, T+45 = 21/12/2026, T+60 = 05/01/2027, T+90 = 04/02/2027. **Rebaseline 03/12/2026 theo D-38:** mốc 20/11 của Cổng 1 không còn đạt được vì phụ thuộc việc HUMAN (nguồn thẻ, người duyệt, khóa ký, DNS); Cổng 1 được tách thành **L0** (landing giới thiệu công khai) và **G1** (sản phẩm 72 giờ đầy đủ), mỗi cổng có ngày riêng khi điều kiện phụ thuộc đã rõ. Không qua cổng thì không mở việc của giai đoạn sau. Các mốc dưới đây là mốc kỹ thuật vòng lặp tự đạt được; mốc phụ thuộc chủ dự án được ghi rõ.
 
 ### 15.1 72 giờ đầu (06/11 → 09/11)
 
@@ -445,7 +445,8 @@ Ngày bắt đầu: 06/11/2026. T+14 = **20/11/2026**, T+30 = 06/12/2026, T+45 =
 
 | Cổng | Ngày | Điều kiện qua (kiểm bằng `02_ACCEPTANCE.csv`) | Phụ thuộc chủ dự án |
 |---|---|---|---|
-| **Cổng 1** | 20/11/2026 | Landing EN/VI + công cụ bước 0; Chế độ 72 giờ ngoại tuyến với 20 thẻ EN/VI có hồ sơ; cảnh báo GDACS + USGS trong app; danh bạ VN/US; preview riêng tư chạy | Tạo repo; duyệt nội dung landing để công khai; quyền DNS `groundstead.iai.one` |
+| **L0 — Landing giới thiệu** | Chưa có ngày (rebaseline theo D-38; đặt lại sau khi H02/H03/H08 xong) | Landing EN/VI **giới thiệu** lên `groundstead.iai.one` trên đúng commit được duyệt; trang không hứa hướng dẫn khẩn cấp đã công bố, cảnh báo hay gói offline; signup/affiliate tắt; GT35 PASS trên tên miền thật; Vercel Authentication chỉ gỡ trên production sau khi kiểm toàn bộ deployment | Duyệt nội dung landing theo commit (GS-H02); quyền DNS (GS-H03); duyệt bản pháp lý phạm vi landing (GS-H08) |
+| **Cổng 1 = G1 — Sản phẩm 72 giờ** | Chưa có ngày (rebaseline theo D-38; 20/11 đã lỡ vì nguồn thẻ/người duyệt/khóa/DNS) | Landing EN/VI + công cụ bước 0; Chế độ 72 giờ ngoại tuyến với 20 thẻ EN/VI có hồ sơ **và người duyệt (D-10)**; gói offline **ký Ed25519** kiểm trên bản chạy thật (D-30); cảnh báo GDACS + USGS **chạy định kỳ** trong app (D-36); danh bạ VN/US; GT18 và các GT PARTIAL liên quan | Tạo repo (GS-H01); người duyệt thẻ (GS-H13/D-10); sinh khóa ký (GS-H12/D-30); chọn scheduler + VAPID (GS-053b/D-36); duyệt pháp lý đầy đủ (GS-H08) |
 | Mốc T+30 | 06/12/2026 | Kế hoạch gia đình, tủ vật dụng, 3 bộ lập kế hoạch; Gói Groundstead VN/US (dữ liệu mẫu nếu chưa có tài khoản affiliate); thông báo đẩy web | Tài khoản affiliate để Gói chạy với liên kết thật |
 | **Cổng 2** | 21/12/2026 | 9 module EN/VI + công cụ tính; 40 thẻ 72 giờ; thêm NWS, Meteoalarm, ReliefWeb; tài khoản và đồng bộ tùy chọn; dữ liệu có cấu trúc SEO; Member sẵn sàng về kỹ thuật | Tài khoản Stripe (IAI LLC) nếu muốn thu phí Member |
 | Mốc T+60 | 05/01/2027 | Đợt 2 ngôn ngữ đang chạy; chế độ Tổ chức; nhật ký độ trễ cảnh báo | — |
@@ -541,15 +542,18 @@ Vòng lặp làm mọi việc còn lại. Các việc dưới đây cần danh t
 | Mã | Việc | Chặn gì | Khi nào cần |
 |---|---|---|---|
 | GS-H01 | Tạo repo trống `tranhatam-collab/groundstead` trên GitHub và cấp quyền cho Claude GitHub App | Tách repo, CI riêng, preview Vercel tự động | Ngay |
-| GS-H02 | Duyệt nội dung landing EN/VI để công khai (một lần đọc, trả lời "duyệt") | Landing công khai | Trước 20/11 |
-| GS-H03 | Cho biết DNS của `iai.one` đang ở đâu, hoặc cấp quyền tạo bản ghi cho `groundstead.iai.one` | Landing công khai | Trước 20/11 |
-| GS-H04 | Đăng ký tài khoản affiliate đứng tên IAI LLC (sàn VN, Amazon US, mạng affiliate) và cấp khóa qua cơ chế bí mật của môi trường | Gói có liên kết thật | Trước 06/12 |
-| GS-H05 | Nâng Vercel lên Pro trước khi bật liên kết affiliate | Thương mại hợp lệ | Trước 06/12 |
-| GS-H06 | Quyết định tên sau khi đọc báo cáo tra nhãn hiệu sơ bộ | Đăng ký tên, mạng xã hội | Tuần 1–2 |
-| GS-H07 | Tài khoản Stripe đứng tên IAI LLC | Thu phí Member | Trước 21/12 nếu muốn thu |
-| GS-H08 | Duyệt các bản DRAFT điều khoản, quyền riêng tư, miễn trừ | Thu dữ liệu đăng ký sớm, thu tiền | Trước 20/11 (cho đăng ký sớm) |
+| GS-H02 | Duyệt nội dung landing EN/VI để công khai (một lần đọc, trả lời "duyệt"; duyệt theo commit mới nhất) | Landing công khai (L0) | Trước L0 |
+| GS-H03 | Cho biết DNS của `iai.one` đang ở đâu, hoặc cấp quyền tạo bản ghi cho `groundstead.iai.one` | Landing công khai (L0) | Trước L0 |
+| GS-H04 | Đăng ký tài khoản affiliate đứng tên IAI LLC (sàn VN, Amazon US, mạng affiliate) và cấp khóa qua cơ chế bí mật của môi trường | Gói có liên kết thật | Trước mốc T+30 (rebaseline) |
+| GS-H05 | Nâng Vercel lên Pro trước khi bật liên kết affiliate | Thương mại hợp lệ | Trước khi bật affiliate |
+| GS-H06 | Quyết định tên sau khi đọc báo cáo tra nhãn hiệu sơ bộ (đã có: GS-034, 03/12/2026) | Đăng ký tên, mạng xã hội | Sau khi đọc báo cáo GS-034 |
+| GS-H07 | Tài khoản Stripe đứng tên IAI LLC | Thu phí Member | Trước Cổng 2 nếu muốn thu |
+| GS-H08 | Duyệt các bản DRAFT điều khoản, quyền riêng tư, miễn trừ — theo phạm vi: landing giới thiệu (L0) trước, đầy đủ trước khi thu dữ liệu/tiền | L0 công khai; thu dữ liệu đăng ký sớm, thu tiền | Trước L0 (phạm vi landing); trước G1 đầy đủ |
 | GS-H09 | Xác minh quyền sở hữu site trên Google Search Console | Đo SEO | Sau khi công khai |
 | GS-H10 | Xác nhận định vị SI Bank | Không chặn | Bất kỳ lúc nào |
+| GS-H11 | Mở bằng trình duyệt các trang điều khoản bị chặn bot (ready.gov, fema.gov, cdc.gov, ifrc.org, undrr.org, gdacs.org, moh.gov.vn, nchmf.gov.vn) và gửi lại câu bản quyền/tái sử dụng | Nguồn cho GS-031b/GS-032 (thẻ an toàn), hiển thị công khai GDACS | Khi rảnh — nút cổ chai chính của G1 |
+| GS-H12 | Sinh cặp khóa Ed25519 (D-30): khóa riêng làm secret build, khóa công khai làm `NEXT_PUBLIC_GROUNDSTEAD_PACK_PUBLIC_KEY` | Gói offline ký thật trên Preview/Production | Trước G1 |
+| GS-H13 | Chỉ định người duyệt nội dung an toàn (D-10) và phương thức ghi bản duyệt từng thẻ | Thẻ rời `AI_DRAFT`; điều kiện GO của G1 | Trước G1 |
 
 ---
 

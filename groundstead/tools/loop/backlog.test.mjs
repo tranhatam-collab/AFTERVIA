@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { addTask, blockTask, decide, finishTask, promoteTask, splitTask, startTask, unblockTask, validateBacklog, readyTasks } from './backlog.mjs';
 
 const task = (over) => ({
@@ -218,6 +219,15 @@ test('GT02 a gate review DONE does not unlock work behind the human GO gate', ()
   go.status = 'DONE';
   go.evidence = ['owner decision D-xx on 2026-11-23'];
   assert.deepEqual(readyTasks(data).map((t) => t.id), ['NEXT']);
+});
+
+test('GT02 the real G1 GO gate waits for the completed card set and scheduled alerts', () => {
+  const data = JSON.parse(readFileSync(new URL('../../docs/plan/backlog.json', import.meta.url), 'utf8'));
+  const review = data.tasks.find((task) => task.id === 'GS-G1');
+  const go = data.tasks.find((task) => task.id === 'GS-G1-GO');
+  assert.ok(review.deps.includes('GS-032e'), 'G1 review must include the final two cards');
+  assert.ok(go.deps.includes('GS-053b'), 'G1 GO must wait for scheduled alerts');
+  assert.equal(go.status, 'WAITING_HUMAN');
 });
 
 test('GT02 loadAcceptanceIds reads only GT ids from the matrix', async () => {

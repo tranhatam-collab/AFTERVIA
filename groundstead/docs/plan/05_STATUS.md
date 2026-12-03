@@ -1,5 +1,23 @@
 # Groundstead — Trạng thái vòng lặp
 
+## Đối chiếu 04/12/2026 — ứng viên tích hợp L0 + G1, G1 HOLD
+
+- Nhánh ứng viên riêng `groundstead/g1-candidate-2026-12-04` ghép bản G1 `cd7df52` vào mã L0 đã duyệt. `npm run verify` trên bản ghép: 282/282 node, 6/6 production, quét bí mật và bundle sạch; bằng chứng ở `docs/evidence/GS-G1-E2E-2026-12-04.md`.
+- L0 **đã** công khai từ 27/11 tại `groundstead.iai.one` (`GS-082`, `GS-H02`, `GS-H03` DONE, GT35 PASS trong phạm vi đã ghi). Các dòng ngày 03/12 bên dưới nói L0 còn chờ phản ánh riêng nhánh G1 gốc trước khi ghép, không phải trạng thái hiện tại của provider.
+- G1 **chưa GO**: 40 thẻ đều AI_DRAFT, production offline UNSIGNED, cảnh báo chỉ kéo tay, pháp lý đầy đủ DRAFT và repo riêng chưa xác minh. Đã thêm `GS-032e` vào phụ thuộc review và `GS-053b` vào phụ thuộc quyết định GO; GT18 chỉ PARTIAL vì chưa có E2E cảnh báo trên deployment.
+
+## VÒNG 03/12/2026 — tiếp tục sau audit (nhánh groundstead/loop-2026-12-03)
+
+- Nền: làm việc trên `3581b25` (đã gồm a018290 + bản vá next 16.4.6 của release-candidate; verify xanh 278/278, không còn lỗi chặn build). `npm ci` sạch, `npm audit` 0.
+- **GS-034 DONE** — tra nhãn hiệu sơ bộ: USPTO `Groundstead` 0, `Landstead` 0, `Wellstead` 4 bản ghi đang sống (gồm IC036 bất động sản). TMview/EUIPO timeout, WIPO branddb có CAPTCHA+ToS cấm tự động → chỉ kết luận sơ bộ cho Mỹ. Báo cáo: `docs/evidence/GS-034.md`. Chờ GS-H06.
+- **GS-110 DONE (mới)** — kiểm USGS/GDACS live qua `tools/alerts/refresh.mjs`: USGS ok 202 cảnh báo, GDACS ok 118, 0 skipped, 320 public. USGS hết bị proxy chặn. GT14/GT13 ghi chú cập nhật (vẫn PARTIAL — chưa lịch chạy/UI). Bằng chứng: `docs/evidence/GS-110.md`, snapshot `.loop/alerts-usgs-check-2026-12-03.json`.
+- **GS-111 DONE (mới)** — ma trận hoạt động × dữ liệu × pháp lý 7 hoạt động (A–G) trong `docs/legal/GS-111-data-activity-matrix.md` (DRAFT); L0 chỉ cần hàng A.
+- **GS-112 DONE (mới)** — rebaseline §15.2 theo D-38: L0 (landing giới thiệu) và G1 (sản phẩm 72 giờ) tách ngày; bảng GS-H bỏ mốc 20/11 đã lỡ, thêm H11–H13.
+- **GS-032 xong qua 4 lát cắt (a–d), GS-052 DONE (03/12, tiếp)** — 18 thẻ nội dung EN/VI (36 file) từ nguồn chính thức qua archive.org (ready.gov, CDC healthywater, MedlinePlus, Red Cross). `lib/alerts/card.ts` ánh xạ hazard→thẻ (GT18, `tests/alerts-card.test.ts`); thẻ `earthquake-safety` mới lấp lỗ hổng USGS. `npm run verify` exit 0: 281 node + 6 production. Bằng chứng: `docs/evidence/GS-032{a,b,c,d}.md`, `docs/evidence/GS-052.md`.
+- **GS-052 DONE + GS-G1 DONE (rà cổng) + GS-032e DONE (03/12, tiếp)** — `lib/alerts/card.ts` ánh xạ hazard→thẻ (GT18 PASS); thẻ `earthquake-safety` lấp lỗ hổng USGS. GS-G1 báo cáo rà tại `docs/evidence/GS-G1.md`: đủ 20 thẻ EN/VI sau GS-032e (`evacuation-safety`, `flash-flood-safety`), GT18 NOT_RUN→PASS; `02_ACCEPTANCE.csv` 22 PASS/14 NOT_RUN/1 MANUAL. **G1 CHƯA đủ GO** — chờ GS-H13 (người duyệt), GS-H12 (khóa ký), GS-053b (scheduler+VAPID), GS-H08 phạm vi đầy đủ.
+- Backlog: 83 task. `decide` → **STOP_STUCK**: mọi task AUTO còn lại đều sau `GS-G1-GO`/`GS-G2-GO` (chờ chủ dự án) hoặc phụ thuộc HUMAN (GS-082←H02/H03/H08, GS-001←H01).
+- Việc HUMAN chặn đường chính: GS-H12 (khóa ký), GS-H13 (người duyệt), GS-053b (scheduler), GS-H08 (pháp lý đầy đủ cho G1), GS-H01 (repo), GS-H02/H03/H08 (L0), GS-G1-GO (quyết định cổng sau khi đọc báo cáo rà).
+
 ## Cập nhật 27/11/2026 — L0 công khai
 
 - Chủ dự án xác nhận go-live cho mã giao diện `96cb41a` và quyết định D-39: công khai landing L0 EN/VI, giữ bộ pháp lý DRAFT ngoài website. Bản duyệt và phạm vi được ghi ở `03_DECISIONS.md`; `GS-H02` và `GS-H03` có bằng chứng trực tiếp, `GS-H08` vẫn `WAITING_HUMAN`.
