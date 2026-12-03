@@ -5,7 +5,7 @@
     "builder": "Claude Code (vòng lặp send_later, một writer). Quyết định D-01..D-04 ở docs/plan/03_DECISIONS.md",
     "generated_on": "2026-11-06",
     "iteration_budget": 100,
-    "iterations_used": 31,
+    "iterations_used": 33,
     "note": "Vòng lặp chỉ bắt đầu AUTO, AUTO_PREP, AUTO_EXT. HUMAN luôn WAITING_HUMAN. Thứ tự trong mảng là thứ tự ưu tiên."
   },
   "tasks": [
@@ -513,9 +513,14 @@
         "GS-032d"
       ],
       "acceptance": [],
-      "status": "TODO",
-      "attempts": 0,
-      "evidence": []
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "docs/evidence/GS-G1.md",
+        "matrix from-report: GT18 NOT_RUN->PASS; verify exit 0 (281+6); 02_ACCEPTANCE.csv 22 PASS/14 NOT_RUN/1 MANUAL"
+      ],
+      "started_at": "2026-12-03T16:22:19.810Z",
+      "finished_at": "2026-12-03T16:25:40.748Z"
     },
     {
       "id": "GS-082",
@@ -1468,6 +1473,31 @@
       "split_from": "GS-032",
       "started_at": "2026-12-03T16:05:03.707Z",
       "finished_at": "2026-12-03T16:05:03.740Z"
+    },
+    {
+      "id": "GS-032e",
+      "wo": "GS-032e",
+      "gate": "G1",
+      "kind": "AUTO",
+      "title": "2 thẻ EN/VI bổ sung để đủ 20 thẻ G1: evacuation-safety (hazard evacuation) và flash-flood-safety (hazard flash-flood) — nguồn ready.gov evacuate/floods qua archive.org; cập nhật HAZARD_CARD nếu cần",
+      "deps": [
+        "GS-032a",
+        "GS-032b",
+        "GS-032c",
+        "GS-032d"
+      ],
+      "acceptance": [
+        "GT03",
+        "GT05"
+      ],
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "docs/evidence/GS-032e.md",
+        "npm run verify exit 0: 281 node + 6 production, content 40 cards (20 EN+VI)"
+      ],
+      "started_at": "2026-12-03T16:26:34.164Z",
+      "finished_at": "2026-12-03T16:31:56.063Z"
     }
   ]
 }

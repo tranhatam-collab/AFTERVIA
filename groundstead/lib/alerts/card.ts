@@ -10,7 +10,7 @@ export const HAZARD_CARD: Readonly<Record<string, string>> = {
   earthquake: 'earthquake-safety',
   cyclone: 'cyclone-safety',
   flood: 'flood-safety',
-  'flash-flood': 'flood-safety',
+  'flash-flood': 'flash-flood-safety',
   tsunami: 'tsunami-safety',
   wildfire: 'wildfire-safety',
   landslide: 'landslide-safety',

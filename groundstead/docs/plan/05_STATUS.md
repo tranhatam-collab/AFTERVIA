@@ -8,8 +8,9 @@
 - **GS-111 DONE (mới)** — ma trận hoạt động × dữ liệu × pháp lý 7 hoạt động (A–G) trong `docs/legal/GS-111-data-activity-matrix.md` (DRAFT); L0 chỉ cần hàng A.
 - **GS-112 DONE (mới)** — rebaseline §15.2 theo D-38: L0 (landing giới thiệu) và G1 (sản phẩm 72 giờ) tách ngày; bảng GS-H bỏ mốc 20/11 đã lỡ, thêm H11–H13.
 - **GS-032 xong qua 4 lát cắt (a–d), GS-052 DONE (03/12, tiếp)** — 18 thẻ nội dung EN/VI (36 file) từ nguồn chính thức qua archive.org (ready.gov, CDC healthywater, MedlinePlus, Red Cross). `lib/alerts/card.ts` ánh xạ hazard→thẻ (GT18, `tests/alerts-card.test.ts`); thẻ `earthquake-safety` mới lấp lỗ hổng USGS. `npm run verify` exit 0: 281 node + 6 production. Bằng chứng: `docs/evidence/GS-032{a,b,c,d}.md`, `docs/evidence/GS-052.md`.
-- Backlog: 82 task. `decide` → **START GS-G1** (rà cổng REVIEW, AUTO_PREP). GS-036/GS-037/GS-054 còn TODO nhưng chưa được offer (phụ thuộc chưa đủ hoặc xếp sau cổng).
-- Việc HUMAN chặn đường chính: GS-H11 vẫn còn giá trị cho nguồn trực tiếp, nhưng nguồn thẻ đã mở qua archive.org; còn chặn: GS-H12 (khóa ký), GS-H13 (người duyệt), GS-H01 (repo), GS-H02/H03/H08 (L0), GS-053b (scheduler), GS-G1-GO (quyết định cổng G1 sau khi có báo cáo rà).
+- **GS-052 DONE + GS-G1 DONE (rà cổng) + GS-032e DONE (03/12, tiếp)** — `lib/alerts/card.ts` ánh xạ hazard→thẻ (GT18 PASS); thẻ `earthquake-safety` lấp lỗ hổng USGS. GS-G1 báo cáo rà tại `docs/evidence/GS-G1.md`: đủ 20 thẻ EN/VI sau GS-032e (`evacuation-safety`, `flash-flood-safety`), GT18 NOT_RUN→PASS; `02_ACCEPTANCE.csv` 22 PASS/14 NOT_RUN/1 MANUAL. **G1 CHƯA đủ GO** — chờ GS-H13 (người duyệt), GS-H12 (khóa ký), GS-053b (scheduler+VAPID), GS-H08 phạm vi đầy đủ.
+- Backlog: 83 task. `decide` → **STOP_STUCK**: mọi task AUTO còn lại đều sau `GS-G1-GO`/`GS-G2-GO` (chờ chủ dự án) hoặc phụ thuộc HUMAN (GS-082←H02/H03/H08, GS-001←H01).
+- Việc HUMAN chặn đường chính: GS-H12 (khóa ký), GS-H13 (người duyệt), GS-053b (scheduler), GS-H08 (pháp lý đầy đủ cho G1), GS-H01 (repo), GS-H02/H03/H08 (L0), GS-G1-GO (quyết định cổng sau khi đọc báo cáo rà).
 
 ## Cập nhật 23/11/2026 — sửa sự thật của kế hoạch (đợt sửa sau audit)
 
