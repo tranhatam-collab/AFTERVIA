@@ -3,6 +3,7 @@
 ## Đối chiếu 04/12/2026 — ứng viên tích hợp L0 + G1, G1 HOLD
 
 - Nhánh ứng viên riêng `groundstead/g1-candidate-2026-12-04` ghép bản G1 `cd7df52` vào mã L0 đã duyệt. `npm run verify` trên bản ghép: 282/282 node, 6/6 production, quét bí mật và bundle sạch; bằng chứng ở `docs/evidence/GS-G1-E2E-2026-12-04.md`.
+- Commit mã `2e54150` đã push lên nhánh public trong AFTERVIA; Vercel preview có bảo vệ `dpl_GtqNMHkSvs1dTx1ScaNhieT34sd9` `READY`. Kiểm trình duyệt trên preview và màn 390/768 px đạt trong phạm vi báo cáo; truy cập ẩn danh bị chuyển sang SSO. Provider build vẫn `UNSIGNED` và chưa có lịch cảnh báo.
 - L0 **đã** công khai từ 27/11 tại `groundstead.iai.one` (`GS-082`, `GS-H02`, `GS-H03` DONE, GT35 PASS trong phạm vi đã ghi). Các dòng ngày 03/12 bên dưới nói L0 còn chờ phản ánh riêng nhánh G1 gốc trước khi ghép, không phải trạng thái hiện tại của provider.
 - G1 **chưa GO**: 40 thẻ đều AI_DRAFT, production offline UNSIGNED, cảnh báo chỉ kéo tay, pháp lý đầy đủ DRAFT và repo riêng chưa xác minh. Đã thêm `GS-032e` vào phụ thuộc review và `GS-053b` vào phụ thuộc quyết định GO; GT18 chỉ PARTIAL vì chưa có E2E cảnh báo trên deployment.
 
