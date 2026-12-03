@@ -5,7 +5,7 @@
     "builder": "Claude Code (vòng lặp send_later, một writer). Quyết định D-01..D-04 ở docs/plan/03_DECISIONS.md",
     "generated_on": "2026-11-06",
     "iteration_budget": 100,
-    "iterations_used": 21,
+    "iterations_used": 25,
     "note": "Vòng lặp chỉ bắt đầu AUTO, AUTO_PREP, AUTO_EXT. HUMAN luôn WAITING_HUMAN. Thứ tự trong mảng là thứ tự ưu tiên."
   },
   "tasks": [
@@ -257,9 +257,13 @@
         "GS-000"
       ],
       "acceptance": [],
-      "status": "TODO",
-      "attempts": 0,
-      "evidence": []
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "Tra USPTO tmsearch: Groundstead 0, Landstead 0, Wellstead 4 (đang sống, gồm IC036 bất động sản). TMview/EUIPO timeout, WIPO branddb có CAPTCHA+ToS cấm tự động nên không tra. Báo cáo sơ bộ trong docs/evidence/GS-034.md; không phải ý kiến pháp lý; chờ GS-H06."
+      ],
+      "started_at": "2026-12-03T13:31:45.984Z",
+      "finished_at": "2026-12-03T13:40:26.927Z"
     },
     {
       "id": "GS-035",
@@ -1313,6 +1317,53 @@
       "status": "WAITING_HUMAN",
       "attempts": 0,
       "evidence": []
+    },
+    {
+      "id": "GS-110",
+      "wo": "GS-110",
+      "gate": "G1",
+      "kind": "AUTO_EXT",
+      "title": "Kiểm USGS trực tiếp từ môi trường được phép (earthquake.usgs.gov theo D-36): fetch feed thật qua bộ chuyển hiện có, ghi số bản ghi, trạng thái nguồn và sai lệch so với bản ghi mẫu; cập nhật evidence GS-053a/GT14. Không hiện công khai, chỉ ghi bằng chứng",
+      "deps": [],
+      "acceptance": [
+        "GT14"
+      ],
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "refresh.mjs live 03/12: USGS ok 202 alerts, GDACS ok 118, 0 skipped, 320 public. USGS hết bị proxy chặn. GT14/GT13 ghi chú cập nhật; vẫn PARTIAL (chưa lịch chạy/UI). verify exit 0."
+      ],
+      "started_at": "2026-12-03T13:41:27.429Z",
+      "finished_at": "2026-12-03T13:44:22.307Z"
+    },
+    {
+      "id": "GS-111",
+      "wo": "GS-111",
+      "gate": "G1",
+      "kind": "AUTO_PREP",
+      "title": "Ma trận hoạt động × dữ liệu × pháp lý theo thị trường: landing giới thiệu (L0), signup, vị trí/kế hoạch gia đình, affiliate, thu Member — mỗi hoạt động ghi loại dữ liệu, bên xử lý, căn cứ pháp lý VN/quốc tế, notice/consent, lưu/xóa và trạng thái DRAFT; phục vụ GS-H08 và GT29/GT30/GT35",
+      "deps": [],
+      "acceptance": [],
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "Ma trận 7 hoạt động (A landing L0 → G Member) × dữ liệu × xử lý × căn cứ × consent × lưu/xóa × trạng thái trong docs/legal/GS-111-data-activity-matrix.md, DRAFT. Phục vụ GS-H08/GT29-35; nêu rõ L0 chỉ cần hàng A."
+      ],
+      "started_at": "2026-12-03T13:44:27.266Z",
+      "finished_at": "2026-12-03T13:45:52.001Z"
+    },
+    {
+      "id": "GS-112",
+      "wo": "GS-112",
+      "gate": "G1",
+      "kind": "AUTO_PREP",
+      "title": "Rebaseline lịch cổng trong 00_MASTER_PLAN §15 theo quyết định D-38 (L0 trước, G1 sau): tách mốc L0 landing và mốc G1 72 giờ, ghi rõ mốc nào chờ việc HUMAN; không đánh dấu đạt khi chỉ landing lên mạng",
+      "deps": [],
+      "acceptance": [],
+      "status": "IN_PROGRESS",
+      "attempts": 1,
+      "evidence": [],
+      "started_at": "2026-12-03T13:46:01.958Z"
     }
   ]
 }

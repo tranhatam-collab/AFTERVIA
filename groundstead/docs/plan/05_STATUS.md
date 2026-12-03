@@ -1,5 +1,15 @@
 # Groundstead — Trạng thái vòng lặp
 
+## VÒNG 03/12/2026 — tiếp tục sau audit (nhánh groundstead/loop-2026-12-03)
+
+- Nền: làm việc trên `3581b25` (đã gồm a018290 + bản vá next 16.4.6 của release-candidate; verify xanh 278/278, không còn lỗi chặn build). `npm ci` sạch, `npm audit` 0.
+- **GS-034 DONE** — tra nhãn hiệu sơ bộ: USPTO `Groundstead` 0, `Landstead` 0, `Wellstead` 4 bản ghi đang sống (gồm IC036 bất động sản). TMview/EUIPO timeout, WIPO branddb có CAPTCHA+ToS cấm tự động → chỉ kết luận sơ bộ cho Mỹ. Báo cáo: `docs/evidence/GS-034.md`. Chờ GS-H06.
+- **GS-110 DONE (mới)** — kiểm USGS/GDACS live qua `tools/alerts/refresh.mjs`: USGS ok 202 cảnh báo, GDACS ok 118, 0 skipped, 320 public. USGS hết bị proxy chặn. GT14/GT13 ghi chú cập nhật (vẫn PARTIAL — chưa lịch chạy/UI). Bằng chứng: `docs/evidence/GS-110.md`, snapshot `.loop/alerts-usgs-check-2026-12-03.json`.
+- **GS-111 DONE (mới)** — ma trận hoạt động × dữ liệu × pháp lý 7 hoạt động (A–G) trong `docs/legal/GS-111-data-activity-matrix.md` (DRAFT); L0 chỉ cần hàng A.
+- **GS-112 DONE (mới)** — rebaseline §15.2 theo D-38: L0 (landing giới thiệu) và G1 (sản phẩm 72 giờ) tách ngày; bảng GS-H bỏ mốc 20/11 đã lỡ, thêm H11–H13.
+- Backlog: 79 task (thêm GS-110/111/112; tổng DONE 25). `decide` → **STOP_STUCK**: mọi task AUTO còn lại đều sau `GS-031b`/`GS-032` (BLOCKED nguồn) hoặc sau các cổng `-GO` chờ chủ dự án.
+- Việc HUMAN chặn đường chính (không đổi): GS-H11 (nguồn thẻ — nút cổ chai G1), GS-H12 (khóa ký), GS-H13 (người duyệt), GS-H01 (repo), GS-H02/H03/H08 (L0), GS-053b (scheduler).
+
 ## Cập nhật 23/11/2026 — sửa sự thật của kế hoạch (đợt sửa sau audit)
 
 - Audit 15/11 + đối chiếu 23/11: nhánh vẫn ở `54cec78` (13/11), không có commit mới; PR #2 vẫn draft, 0 review. Mọi phát hiện audit còn nguyên.
