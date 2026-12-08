@@ -81,6 +81,13 @@ export type Messages = {
   emergencyNoVerifiedNumbers: string;
   emergencyOpenDirectory: string;
   emergencyCallNumber: string;
+  alertsTitle: string;
+  alertsLead: string;
+  alertsGeneratedAt: string;
+  alertsNoSnapshot: string;
+  alertsOpenGuide: string;
+  alertsNoCard: string;
+  alertsNoneInForce: string;
 };
 
 const en: Messages = {
@@ -139,6 +146,13 @@ const en: Messages = {
   emergencyNoVerifiedNumbers: 'No emergency number has been checked against an official source yet.',
   emergencyOpenDirectory: 'Open the contact list for this country',
   emergencyCallNumber: 'Call',
+  alertsTitle: 'Alerts',
+  alertsLead: 'Public alerts from official sources, with the time each source last updated. This page never says an area is safe.',
+  alertsGeneratedAt: 'Alert data updated',
+  alertsNoSnapshot: 'No alert update has been received yet. Check the official channels for current warnings.',
+  alertsOpenGuide: 'Open the 72-hour guide for this hazard',
+  alertsNoCard: 'No 72-hour guide covers this hazard yet.',
+  alertsNoneInForce: 'No public alert is in force right now. That is not a statement that the area is safe.',
 };
 
 const vi: Messages = {
@@ -197,6 +211,13 @@ const vi: Messages = {
   emergencyNoVerifiedNumbers: 'Chưa có số khẩn cấp nào được đối chiếu với nguồn chính thức.',
   emergencyOpenDirectory: 'Mở danh bạ của quốc gia này',
   emergencyCallNumber: 'Gọi',
+  alertsTitle: 'Cảnh báo',
+  alertsLead: 'Cảnh báo công khai từ các nguồn chính thức, kèm thời điểm mỗi nguồn cập nhật lần cuối. Trang này không bao giờ khẳng định một khu vực an toàn.',
+  alertsGeneratedAt: 'Dữ liệu cảnh báo cập nhật',
+  alertsNoSnapshot: 'Chưa nhận được cập nhật cảnh báo nào. Hãy kiểm tra kênh chính thức để biết cảnh báo hiện tại.',
+  alertsOpenGuide: 'Mở hướng dẫn 72 giờ cho hiểm họa này',
+  alertsNoCard: 'Chưa có hướng dẫn 72 giờ nào cho hiểm họa này.',
+  alertsNoneInForce: 'Hiện không có cảnh báo công khai nào còn hiệu lực. Điều đó không có nghĩa là khu vực an toàn.',
 };
 
 export const MESSAGES: Record<Locale, Messages> = { en, vi };

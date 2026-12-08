@@ -5,7 +5,7 @@
     "builder": "Claude Code (vòng lặp send_later, một writer). Quyết định D-01..D-04 ở docs/plan/03_DECISIONS.md",
     "generated_on": "2026-11-06",
     "iteration_budget": 100,
-    "iterations_used": 34,
+    "iterations_used": 37,
     "note": "Vòng lặp chỉ bắt đầu AUTO, AUTO_PREP, AUTO_EXT. HUMAN luôn WAITING_HUMAN. Thứ tự trong mảng là thứ tự ưu tiên."
   },
   "tasks": [
@@ -1508,6 +1508,76 @@
       ],
       "started_at": "2026-12-03T16:26:34.164Z",
       "finished_at": "2026-12-03T16:31:56.063Z"
+    },
+    {
+      "id": "GS-053c",
+      "wo": "GS-053c",
+      "gate": "G1",
+      "kind": "AUTO",
+      "title": "Trang cảnh báo EN/VI trong app: đọc snapshot buildSnapshot (content/alerts/snapshot.json, fallback .loop), hiện trạng thái từng nguồn + giờ + loại + link thẻ 72 giờ theo hazard; chỉ alert public; trạng thái 'chưa có dữ liệu' trung thực khi thiếu snapshot; test GT13/14/15/16/18",
+      "deps": [
+        "GS-050",
+        "GS-051",
+        "GS-052",
+        "GS-053a"
+      ],
+      "acceptance": [
+        "GT13",
+        "GT14",
+        "GT15",
+        "GT16",
+        "GT18"
+      ],
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "docs/evidence/GS-053c.md",
+        "npm run verify exit 0: 287 node + 6 production; refresh live 353 public alerts; /en/alerts + /vi/alerts prerendered"
+      ],
+      "started_at": "2026-12-08T08:50:11.703Z",
+      "finished_at": "2026-12-08T08:53:09.758Z"
+    },
+    {
+      "id": "GS-113",
+      "wo": "GS-113",
+      "gate": "G1",
+      "kind": "AUTO",
+      "title": "CI cho nhánh groundstead: workflow riêng groundstead-ci.yml chạy groundstead npm run verify trên push groundstead/** và PR đụng groundstead/** (trước đây ci.yml chỉ chạy main/PR nên nhánh G1 không có CI exact SHA)",
+      "deps": [],
+      "acceptance": [
+        "GT01"
+      ],
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "docs/evidence/GS-113.md",
+        "groundstead-ci.yml added; npm run verify exit 0 local (287+6); CI runs on next push to groundstead/**"
+      ],
+      "started_at": "2026-12-08T08:53:44.515Z",
+      "finished_at": "2026-12-08T08:53:52.595Z"
+    },
+    {
+      "id": "GS-114",
+      "wo": "GS-114",
+      "gate": "G1",
+      "kind": "AUTO",
+      "title": "Workflow groundstead-alerts.yml: refresh snapshot cảnh báo (refresh.mjs --out content/alerts/snapshot.json) + commit khi đổi; chỉ workflow_dispatch — lịch cron và VAPID chờ quyết định D-36/GS-053b",
+      "deps": [
+        "GS-053a",
+        "GS-053c"
+      ],
+      "acceptance": [
+        "GT13",
+        "GT14"
+      ],
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "docs/evidence/GS-114.md",
+        "groundstead-alerts.yml added (workflow_dispatch only); refresh.mjs verified live: 353 public alerts"
+      ],
+      "started_at": "2026-12-08T08:53:52.629Z",
+      "finished_at": "2026-12-08T08:54:01.376Z"
     }
   ]
 }

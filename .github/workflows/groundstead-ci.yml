@@ -1,0 +1,33 @@
+name: groundstead-ci
+
+# Lane G (GS-113): ci.yml only runs on main and pull requests, so groundstead/* branches never got CI on their exact
+# SHA. This workflow runs the groundstead gate on every push to a groundstead branch and on PRs touching groundstead/.
+on:
+  push:
+    branches: ['groundstead/**']
+  pull_request:
+    paths: ['groundstead/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  groundstead-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # tag v4, ghim 2026-11-01 (WO24-01)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # tag v4, ghim 2026-11-01 (WO24-01)
+        with:
+          node-version-file: groundstead/.nvmrc
+          cache: npm
+          cache-dependency-path: groundstead/package-lock.json
+      - name: Install the browser the groundstead e2e tests use
+        working-directory: groundstead
+        run: npx playwright install --with-deps chromium
+      - name: npm ci
+        working-directory: groundstead
+        run: npm ci
+      - name: npm run verify
+        working-directory: groundstead
+        run: npm run verify

@@ -1,0 +1,35 @@
+name: groundstead-alerts
+
+# Lane G (GS-114, chuẩn bị cho GS-053b/D-36): làm mới snapshot cảnh báo định kỳ. Chỉ có workflow_dispatch —
+# bật lịch cron và khóa VAPID là quyết định của chủ dự án (GS-053b). Khi D-36 chốt, thêm:
+#   schedule:
+#     - cron: '<theo quyết định>'
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # tag v4, ghim 2026-11-01 (WO24-01)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # tag v4, ghim 2026-11-01 (WO24-01)
+        with:
+          node-version-file: groundstead/.nvmrc
+      - name: Refresh the alert snapshot
+        working-directory: groundstead
+        run: node tools/alerts/refresh.mjs --out content/alerts/snapshot.json
+      - name: Commit the new snapshot when it changed
+        working-directory: groundstead
+        run: |
+          if [ -z "$(git status --porcelain -- content/alerts/snapshot.json)" ]; then
+            echo "snapshot unchanged"
+            exit 0
+          fi
+          git config user.name "groundstead-alerts[bot]"
+          git config user.email "groundstead-alerts[bot]@users.noreply.github.com"
+          git add content/alerts/snapshot.json
+          git commit -m "Groundstead: refresh alert snapshot"
+          git push

@@ -2,7 +2,9 @@
 // Refreshes the alert snapshot from the feeds named in lib/alerts/feeds.ts (GS-053).
 // It does not decide how often it runs: that is owner decision D-36. A failed source never stops the run; it is written
 // into the snapshot as that source's state, with the time of its last good update.
-// Usage: node tools/alerts/refresh.mjs [--out <path>]   (default: .loop/alerts-snapshot.json, which git ignores)
+// Usage: node tools/alerts/refresh.mjs [--out <path>]
+//   default: .loop/alerts-snapshot.json (git-ignored, picked up by local builds as a fallback)
+//   site builds: --out content/alerts/snapshot.json so the static export carries the latest snapshot (GS-053c)
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
