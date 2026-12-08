@@ -26,3 +26,11 @@ Nghiệm thu chạy thật: `npm run verify` exit 0 (281 node + 6 production tes
 ## Kết luận
 
 **Chưa đủ điều kiện GO.** Máy đã làm hết phần tự động trong phạm vi G1; 4 mục còn lại đều cần chủ dự án (H12, H13, 053b, H08-đầy-đủ) . Sau khi chủ dự án xử lý, chạy lại `npm run verify` + rà lại bảng này rồi ghi `GS-G1-GO` nếu đồng ý.
+
+## Bổ sung 08/12/2026 — trên nhánh groundstead/g1-candidate-2026-12-04
+
+- **Cảnh báo trong app đã có UI**: `/[locale]/alerts` (GS-053c) đọc snapshot, hiện trạng thái nguồn + facts + link thẻ 72 giờ; e2e trình duyệt thật PASS (GT18 alert→card). Điều kiện 4 của G1 tiến thêm một bước: "trong app" đã có, còn "chạy định kỳ" chờ GS-053b.
+- **CI exact SHA đã có**: `groundstead-ci.yml` (GS-113), run 48024182129 xanh trên `e2d1cd9` — bịt lỗ hổng "chưa có CI của nhánh" trong các review 04/12.
+- **Pipeline scheduler sẵn sàng**: `groundstead-alerts.yml` (GS-114, workflow_dispatch) — owner chỉ cần dispatch thử + chốt D-36.
+- Snapshot thật mới nhất: 353 public alerts (USGS+GDACS ok, 08/12).
+- Kết luận không đổi: **CHƯA đủ GO** — chờ GS-H12, GS-H13, GS-053b, GS-H08 đầy đủ, GS-H01/GS-001, rồi GS-G1-GO.
