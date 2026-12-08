@@ -1,5 +1,13 @@
 # Groundstead — Trạng thái vòng lặp
 
+## Cập nhật 08/12/2026 — nhánh G1 candidate (groundstead/g1-candidate-2026-12-04)
+
+- L0 đã GO và live (GS-082 DONE, GS-H02/H03 DONE) — production `groundstead.iai.one` phục vụ landing L0 đã duyệt.
+- **GS-053c DONE** — trang `/[locale]/alerts` EN/VI: đọc snapshot, trạng thái nguồn trung thực, chỉ alert public, link thẻ 72 giờ theo hazard (G-07); snapshot thật 353 public alerts làm build input. Verify 287+6.
+- **GS-113 DONE** — `.github/workflows/groundstead-ci.yml`: CI chạy `groundstead verify` trên mọi push `groundstead/**`; run đầu tiên 48024182129 **xanh 2m58s** trên `e2d1cd9`.
+- **GS-114 DONE** — `.github/workflows/groundstead-alerts.yml` (workflow_dispatch): pipeline refresh snapshot sẵn sàng; chờ D-36/GS-053b để bật lịch + VAPID. Chưa dispatch được vì workflow phải có trên default branch.
+- Backlog: 86 task. `decide` → **STOP_STUCK** — mọi AUTO còn lại sau `GS-G1-GO` (chờ chủ dự án). Gate G1 còn: GS-H12 (khóa ký), GS-H13 (người duyệt), GS-053b (scheduler+VAPID), GS-H08 đầy đủ, GS-H01/GS-001 (repo riêng), GS-G1-GO.
+
 ## Đối chiếu 04/12/2026 — ứng viên tích hợp L0 + G1, G1 HOLD
 
 - Nhánh ứng viên riêng `groundstead/g1-candidate-2026-12-04` ghép bản G1 `cd7df52` vào mã L0 đã duyệt. `npm run verify` trên bản ghép: 282/282 node, 6/6 production, quét bí mật và bundle sạch; bằng chứng ở `docs/evidence/GS-G1-E2E-2026-12-04.md`.
