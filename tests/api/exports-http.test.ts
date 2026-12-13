@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import type { AddressInfo } from 'node:net';
 import type { Server } from 'node:http';
 import type pg from 'pg';
@@ -125,5 +126,41 @@ describe('WO10-03a exports over HTTP: only the caller items, one job per request
 
     expect((await api(h.url, 'POST', '/v1/exports', null, undefined, { 'idempotency-key': 'exp-anon-0001' })).status).toBe(401);
     expect((await api(h.url, 'GET', `/v1/jobs/${UNKNOWN_JOB}`, tokens.aOwner)).status).toBe(404);
+  });
+
+  it('D17 the owner downloads an export file with the session; bytes match the stored sha256', async () => {
+    const res = await fetch(`${h.url}/v1/exports/${jobA}/files/items.json`, {
+      headers: { authorization: `Bearer ${tokens.aOwner}` },
+    });
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-disposition')).toContain('items.json');
+    expect(res.headers.get('cache-control')).toBe('no-store');
+    const text = await res.text();
+    const admin = await connect();
+    try {
+      const row = (await admin.query('select sha256 from public.export_files where job_id = $1 and path = $2', [jobA, 'items.json'])).rows[0];
+      expect(createHash('sha256').update(text, 'utf8').digest('hex')).toBe(row.sha256 as string);
+    } finally {
+      await admin.end();
+    }
+  });
+
+  it('D17 another account gets not_found, an unknown path is invalid_input, and no session is unauthenticated', async () => {
+    const other = await fetch(`${h.url}/v1/exports/${jobA}/files/items.json`, {
+      headers: { authorization: `Bearer ${tokens.bOwner}` },
+    });
+    expect(other.status).toBe(404);
+    expect((await other.json()).code).toBe('not_found');
+
+    const bad = await api(h.url, 'GET', `/v1/exports/${jobA}/files/nope.txt`, tokens.aOwner);
+    expect(bad.status).toBe(400);
+    expect(bad.json.code).toBe('invalid_input');
+
+    const anon = await fetch(`${h.url}/v1/exports/${jobA}/files/items.json`);
+    expect(anon.status).toBe(401);
+
+    const unknown = await api(h.url, 'GET', `/v1/exports/${UNKNOWN_JOB}/files/items.json`, tokens.aOwner);
+    expect(unknown.status).toBe(404);
+    expect(unknown.json.code).toBe('not_found');
   });
 });

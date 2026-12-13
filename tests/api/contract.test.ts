@@ -8,7 +8,7 @@ import { createHttpServer } from '../../services/api/src/http/app';
 import { CONTRACT_ROUTES } from '../../services/api/src/http/contract';
 import { asActor, connect, resetTestDatabase } from '../support/db';
 
-// WO09-03: 13 thao tác của hợp đồng qua HTTP.
+// WO09-03: các thao tác của hợp đồng qua HTTP (13 gốc + downloadExportFile theo D17, 14/14).
 // Kiểm: operationId, method và đường dẫn khớp với OpenAPI; lỗi có đúng hình dạng Error; người ngoài và đối tượng
 // không tồn tại nhận cùng một phản hồi; luồng case, người tham gia và grant đi đúng quy tắc của cơ sở dữ liệu.
 // Hợp đồng chưa có endpoint mời người tham gia và hoàn tất tải lên, nên các bước đó chuẩn bị qua hàm DB.
@@ -146,7 +146,7 @@ let docB = '';
 let caseId = '';
 let grantId = '';
 
-describe('WO09-03 HTTP contract: 13 operations, one error shape, case and grant flows', () => {
+describe('WO09-03 HTTP contract: contract operations, one error shape, case and grant flows', () => {
   beforeAll(async () => {
     await resetTestDatabase();
     const admin = await connect();
@@ -178,10 +178,10 @@ describe('WO09-03 HTTP contract: 13 operations, one error shape, case and grant 
     await stopHarness(h);
   });
 
-  it('contract parity: the route table names the same 13 operations, methods and paths as the OpenAPI contract', () => {
+  it('contract parity: the route table names the same operations, methods and paths as the OpenAPI contract', () => {
     const spec = operationsIn(readFileSync(SPEC, 'utf8')).sort(byOperation);
     const table = CONTRACT_ROUTES.map((r) => ({ operationId: r.operationId, method: r.method, path: r.path })).sort(byOperation);
-    expect(spec).toHaveLength(13);
+    expect(spec).toHaveLength(table.length);
     expect(table).toEqual(spec);
   });
 

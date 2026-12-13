@@ -635,6 +635,29 @@ async function runContract(
   }
 }
 
+// D17 (13/12/2026, phương án 1): tải một tệp của gói xuất bằng phiên, chỉ chủ gói.
+// Hàm SQL kiểm chủ sở hữu, hạn gói và hạn nội dung; đường dẫn sai là invalid_input, gói
+// không phải của người gọi hoặc đã hết hạn là not_found — cùng hình dạng lỗi hợp đồng.
+async function sendExportFile(res: ServerResponse, config: AppConfig, userId: string, params: Record<string, string>): Promise<void> {
+  const jobId = pathUuid(params.job_id ?? '');
+  const filePath = params.path ?? '';
+  const row = await withUser(config.pool, userId, async (c) =>
+    (
+      await c.query('select out_content_type, out_body from public.fetch_export_file_as_owner($1::uuid, $2)', [jobId, filePath])
+    ).rows[0],
+  );
+  if (!row) throw new HttpError(404, 'not_found');
+  const body = row.out_body as string;
+  res.writeHead(200, {
+    'content-type': row.out_content_type as string,
+    'content-length': Buffer.byteLength(body),
+    'content-disposition': `attachment; filename="${filePath}"`,
+    'cache-control': 'no-store',
+    'x-content-type-options': 'nosniff',
+  });
+  res.end(body);
+}
+
 async function handleContract(req: IncomingMessage, res: ServerResponse, config: AppConfig, match: ContractMatch): Promise<void> {
   const requestId = randomUUID();
   res.setHeader('x-request-id', requestId);
@@ -649,6 +672,9 @@ async function handleContract(req: IncomingMessage, res: ServerResponse, config:
     return sendContractError(res, 401, 'unauthenticated', requestId);
   }
   try {
+    if (match.route.operationId === 'downloadExportFile') {
+      return await sendExportFile(res, config, session.userId, match.params);
+    }
     return send(res, 200, await runContract(req, config, session.userId, match, session.issuedAt));
   } catch (error) {
     if (error instanceof HttpError) return sendContractError(res, error.status, error.code, requestId);

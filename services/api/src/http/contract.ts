@@ -1,4 +1,4 @@
-// Bảng route theo hợp đồng HTTP (WO09-03): 13 thao tác của engineering/03_API_CONTRACT.openapi.yaml.
+// Bảng route theo hợp đồng HTTP (WO09-03, thêm downloadExportFile theo D17 ngày 13/12/2026): các thao tác của engineering/03_API_CONTRACT.openapi.yaml.
 // Mỗi thao tác có một operationId duy nhất, một method và một đường dẫn mẫu.
 // implementedBy:
 //  - 'legacy': phục vụ bởi handler sẵn có của WO04/WO07 (giữ nguyên hình dạng phản hồi cũ; sai khác được ghi trong evidence).
@@ -30,6 +30,7 @@ export const CONTRACT_ROUTES: readonly ContractRoute[] = [
   { operationId: 'createExport', method: 'POST', path: '/v1/exports', implementedBy: 'contract' },
   { operationId: 'requestDeletion', method: 'POST', path: '/v1/account/deletion', implementedBy: 'contract' },
   { operationId: 'getJob', method: 'GET', path: '/v1/jobs/{job_id}', implementedBy: 'contract' },
+  { operationId: 'downloadExportFile', method: 'GET', path: '/v1/exports/{job_id}/files/{path}', implementedBy: 'contract' },
 ];
 
 export interface ContractMatch {

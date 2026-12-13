@@ -29,6 +29,7 @@ const AUTHENTICATED_SURFACE = [
   'export_granted_documents',
   'family_shared_items',
   'fetch_export_file',
+  'fetch_export_file_as_owner',
   'grant_case_document',
   'grant_case_document_keyed',
   'invite_case_participant',
