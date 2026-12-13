@@ -19,7 +19,7 @@ import { applyMigrations, applyShim, assertTestDatabase } from '../db/migrate.mj
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const OUT = join(ROOT, '.loop', 'e2e');
-const API_PORT = 8787;
+const API_PORT = parseApiPort(process.env.AFTERVIA_E2E_API_PORT);
 const DESK_PORT = parseDeskPort(process.env.AFTERVIA_E2E_DESK_PORT);
 const API = `http://127.0.0.1:${API_PORT}`;
 const DESK = `http://127.0.0.1:${DESK_PORT}`;
@@ -41,6 +41,15 @@ const STATUS_LABEL = {
 };
 
 // Cổng hợp lệ: số nguyên 1024–65535. Giá trị sai thì dừng ngay, không mở cổng nào.
+function parseApiPort(raw) {
+  if (raw === undefined || raw === '') return 8787;
+  const port = Number(raw);
+  if (!Number.isInteger(port) || port < 1024 || port > 65535) {
+    throw new Error('AFTERVIA_E2E_API_PORT must be an integer from 1024 to 65535');
+  }
+  return port;
+}
+
 function parseDeskPort(raw) {
   if (raw === undefined || raw === '') return 5173;
   const port = Number(raw);
