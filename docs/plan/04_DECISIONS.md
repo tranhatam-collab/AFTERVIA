@@ -89,3 +89,14 @@ Trạng thái kiểm tra lúc ghi nhận: `HAWK_API_KEY` chưa đặt; Docker da
 - Công khai chỉ khi có quyền hosting và DNS, và nội dung đã được duyệt (HUM-WEB-03). Không đổi nameserver của cả `iai.one` khi chỉ cần một subdomain.
 - Quyền triển khai đưa qua biến môi trường, không dán vào chat và không ghi vào repo (D15). Không tạo token giả.
 - Tên AFTERVIA là thương hiệu làm việc, chưa xác nhận độc quyền (D13).
+
+## F. Quyết định của chủ dự án ngày 13–15/12/2026 ("Chốt all" Luồng 1/2/3A)
+
+| Mục | Quyết định | Ghi chú |
+|---|---|---|
+| Writer nhánh `ccr-4544c9f7-b1t50m` (D1, D12) | Giao Antigravity làm writer duy nhất trên nhánh làm việc | Tuân thủ quy tắc một writer; không chạy writer song song khác. Bốn commit cục bộ ngày 13/12 (`9ffaae1`..`02eb8c3`) được rà lại trước khi nối tiếp. |
+| Luồng 1 — cổng cục bộ | `AFTERVIA_E2E_API_PORT` + vá `cross-spawn`/`ws` + chạy lại `gate:local` | Khắc phục thêm lỗi `check:bundle` do `c25fa8f` sửa đặc tả bất biến. |
+| Luồng 2 — Landing Preview | Dựng bản preview `noindex` trên Cloudflare Pages (`https://preview.aftervia.pages.dev`) | Production (`aftervia.iai.one`) tiếp tục **HOLD** đến khi đóng `HUM-WEB-03`, `D13`/`DEC12`, `D14`/`WEB-02` và merge `main`. |
+| Luồng 3A — D3/DEC03, D16, D17, D19 | `D3/DEC03 = Supabase` (danh tính), `D16 = A` (kho object Supabase), `D17 = 1` (route tải gói xuất có phiên + phụ lục OpenAPI riêng), `D19 = a` (giữ tới khi có scanner) | `docs/spec/AFTERVIA_AZ_2026-10-31/` giữ bất biến (69/69 SHA-256); phụ lục hợp đồng lưu tại `docs/plan/contracts/03_API_CONTRACT_ADDENDUM_D17.openapi.yaml`. Tích hợp Supabase thật và DAST chờ biến môi trường ở Luồng 3B. |
+| Luồng 3A — D20, D22 | `D20 = a` (đưa `check:mobile-bundle` vào `npm run verify`), `D22 = Có` (thêm `workflow_dispatch` vào `.github/workflows/ci.yml`) | Áp dụng trực tiếp ngày 15/12/2026. |
+| Luồng 3B — Cổng cứng G2/G3/G4 | Giữ nguyên ranh giới HUMAN: luật sư (`HUM-LEGAL-DEL-01`, `HUM-WO18-02`), reviewer độc lập (`DEC05`), Supabase/HAWK env, staging (`INF-01`), thiết bị thật (`DEV-01`/`DEV-02`), phê duyệt phát hành (`DEC10`/`HUM-WO20-02`) | Không mở dữ liệu khách thật (`DEC08`), không thanh toán live (`DEC09`), không phát hành production (`DEC10`). |

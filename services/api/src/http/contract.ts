@@ -1,4 +1,5 @@
-// Bảng route theo hợp đồng HTTP (WO09-03, thêm downloadExportFile theo D17 ngày 13/12/2026): các thao tác của engineering/03_API_CONTRACT.openapi.yaml.
+// Bảng route theo hợp đồng HTTP (WO09-03: 13 thao tác gốc của engineering/03_API_CONTRACT.openapi.yaml,
+// cộng phụ lục docs/plan/contracts/03_API_CONTRACT_ADDENDUM_D17.openapi.yaml thêm downloadExportFile theo D17).
 // Mỗi thao tác có một operationId duy nhất, một method và một đường dẫn mẫu.
 // implementedBy:
 //  - 'legacy': phục vụ bởi handler sẵn có của WO04/WO07 (giữ nguyên hình dạng phản hồi cũ; sai khác được ghi trong evidence).

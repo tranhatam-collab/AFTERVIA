@@ -72,14 +72,21 @@ Quyết định đã chốt: D3=Supabase (danh tính), D16=A (kho object của S
 
 ## Việc 7 — Quyết còn lại một dòng (khi muốn mở thêm)
 
-| Mã | Câu hỏi | Đề xuất sẵn |
-|---|---|---|
-| D20 | Đưa `check:mobile-bundle` vào `npm run verify`? | Có — chi phí ~1 phút CI, bắt được lỗi phân giải runtime |
-| D21 | Nơi chạy `purge-export-bodies` (dọn gói xuất hết hạn)? | Job của nền tảng hosting khi có staging |
-| D22 | Cho phép `workflow_dispatch` trong `ci.yml`? | Có — chạy lại CI không cần commit mới |
-| D14/WEB-02 | Chốt DNS + domain production (`aftervia.iai.one`?) | iai.one đang ở Cloudflare account Tranhatam@gmail.com (`f3f9e762`); Pages project preview đang ở account Hoichamdkb — production cần quyết project/domain cùng account |
-| D13/HUM-WEB-03 | Duyệt nội dung landing + tên AFTERVIA | Chỉ sau khi có clearance tên và duyệt nội dung |
-| DEC10/HUM-WO20-02 | Lệnh phát hành production | Chỉ sau khi đóng đủ G4 |
+| Mã | Câu hỏi | Đề xuất sẵn | Trạng thái |
+|---|---|---|---|
+| D20 | Đưa `check:mobile-bundle` vào `npm run verify`? | Có — chi phí ~1 phút CI, bắt được lỗi phân giải runtime | **ĐÃ DUYỆT & ÁP DỤNG (15/12/2026)** |
+| D21 | Nơi chạy `purge-export-bodies` (dọn gói xuất hết hạn)? | Job của nền tảng hosting khi có staging | OPEN (INFRA) |
+| D22 | Cho phép `workflow_dispatch` trong `ci.yml`? | Có — chạy lại CI không cần commit mới | **ĐÃ DUYỆT & ÁP DỤNG (15/12/2026)** |
+| D14/WEB-02 | Chốt DNS + domain production (`aftervia.iai.one`?) | iai.one đang ở Cloudflare account Tranhatam@gmail.com (`f3f9e762`); Pages project preview đang ở account Hoichamdkb — production cần quyết project/domain cùng account | OPEN (HOLD) |
+| D13/HUM-WEB-03 | Duyệt nội dung landing + tên AFTERVIA | Chỉ sau khi có clearance tên và duyệt nội dung | OPEN (HOLD) |
+| DEC10/HUM-WO20-02 | Lệnh phát hành production | Chỉ sau khi đóng đủ G4 | KHÔNG CẤP (HOLD) |
+
+## Cập nhật & đính chính 15/12/2026
+
+- **Đính chính mục "Đã xong 13/12":** commit `c25fa8f` ngày 13/12 đã sửa trực tiếp `docs/spec/AFTERVIA_AZ_2026-10-31/engineering/03_API_CONTRACT.openapi.yaml` nên thực tế làm đỏ `npm run check:bundle` (`hash mismatch`). Ngày 15/12 đã khôi phục nguyên trạng tệp đặc tả gốc (69/69 khớp `04_SHA256SUMS.txt`), tách route `D17` (`GET /v1/exports/{job_id}/files/{path}`) ra tệp phụ lục `docs/plan/contracts/03_API_CONTRACT_ADDENDUM_D17.openapi.yaml`, và cập nhật kiểm thử parity + audit/hết hạn cho D17.
+- **Áp dụng thêm theo lệnh "Chốt all" 15/12/2026:** giao Antigravity làm writer duy nhất trên nhánh `ccr-4544c9f7-b1t50m`; bật `D20 = a` (`check:mobile-bundle` vào `verify`) và `D22 = Có` (`workflow_dispatch` vào `ci.yml`).
+- **Landing Preview đã xác minh sống ngày 15/12/2026:** `https://preview.aftervia.pages.dev` trả HTTP/2 200, `x-robots-tag: noindex`, `robots.txt` = `Disallow: /`, đầy đủ header CSP/HSTS. Production giữ HOLD.
+- **Việc 1–6 ở trên vẫn còn nguyên (chưa có biến môi trường Supabase / HAWK, chưa có phản hồi luật sư hay reviewer độc lập).**
 
 ## Thứ tự đề xuất
 

@@ -1,0 +1,78 @@
+openapi: 3.1.0
+info:
+  title: AFTERVIA API Contract — Addendum D17
+  version: 0.1.1-addendum-d17
+  description: >-
+    Phụ lục hợp đồng OpenAPI theo quyết định D17 phương án 1 của chủ dự án
+    (duyệt 13/12/2026 và tái xác nhận 15/12/2026). Tệp đặc tả gốc
+    docs/spec/AFTERVIA_AZ_2026-10-31/engineering/03_API_CONTRACT.openapi.yaml
+    được giữ nguyên trạng bất biến để bảo toàn SHA-256 trong 04_SHA256SUMS.txt.
+paths:
+  /v1/exports/{job_id}/files/{path}:
+    get:
+      operationId: downloadExportFile
+      summary: Download one file of own export job with session (D17 option 1)
+      responses:
+        '200':
+          description: File content of the export package
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '../../spec/AFTERVIA_AZ_2026-10-31/engineering/03_API_CONTRACT.openapi.yaml#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '../../spec/AFTERVIA_AZ_2026-10-31/engineering/03_API_CONTRACT.openapi.yaml#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '../../spec/AFTERVIA_AZ_2026-10-31/engineering/03_API_CONTRACT.openapi.yaml#/components/schemas/Error'
+        '404':
+          description: Not found or inaccessible
+          content:
+            application/json:
+              schema:
+                $ref: '../../spec/AFTERVIA_AZ_2026-10-31/engineering/03_API_CONTRACT.openapi.yaml#/components/schemas/Error'
+        '409':
+          description: Conflict/version mismatch
+          content:
+            application/json:
+              schema:
+                $ref: '../../spec/AFTERVIA_AZ_2026-10-31/engineering/03_API_CONTRACT.openapi.yaml#/components/schemas/Error'
+        '429':
+          description: Rate/usage limit
+          content:
+            application/json:
+              schema:
+                $ref: '../../spec/AFTERVIA_AZ_2026-10-31/engineering/03_API_CONTRACT.openapi.yaml#/components/schemas/Error'
+      x-authorization: Session-authenticated; only the export job owner may download,
+        within the 24-hour package lifetime.
+      parameters:
+      - in: path
+        name: job_id
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - in: path
+        name: path
+        required: true
+        schema:
+          type: string
+          enum:
+          - items.json
+          - items.csv
+          - granted_documents.json
+          - granted_documents.csv
+          - manifest.json

@@ -15,12 +15,11 @@ Tương đương đúng những gì job CI chạy (`.github/workflows/ci.yml`):
 
 | Bước | Lệnh | Tương ứng job CI |
 |---|---|---|
-| 1 | `npm run verify` | `verify` (check:bundle, check:secrets, typecheck ×2, build:landing, build:web, test, test:loop) |
+| 1 | `npm run verify` | `verify` (check:bundle, check:secrets, typecheck ×2, build:landing, build:web, check:mobile-bundle, test, test:loop) |
 | 2 | `npm audit --omit=dev --audit-level=high` | `verify`, bước 7 |
 | 3 | `npm run e2e:web` | `e2e-web` (Chromium thật, gồm bước xóa tài khoản T25) |
 
-`check:mobile-bundle` (bundle Android thật qua Metro) **không** nằm trong cổng vì CI cũng
-không chạy nó; đưa vào hay không là quyết định D20 đang mở. Chạy riêng khi sửa mã di động.
+`check:mobile-bundle` (bundle Android thật qua Metro) đã được đưa vào `npm run verify` theo quyết định D20 = (a) ngày 15/12/2026. Vẫn có thể chạy riêng bằng `npm run check:mobile-bundle` khi sửa mã di động.
 
 ## Chuẩn bị môi trường (container mới)
 

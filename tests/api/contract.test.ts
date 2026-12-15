@@ -8,11 +8,12 @@ import { createHttpServer } from '../../services/api/src/http/app';
 import { CONTRACT_ROUTES } from '../../services/api/src/http/contract';
 import { asActor, connect, resetTestDatabase } from '../support/db';
 
-// WO09-03: các thao tác của hợp đồng qua HTTP (13 gốc + downloadExportFile theo D17, 14/14).
-// Kiểm: operationId, method và đường dẫn khớp với OpenAPI; lỗi có đúng hình dạng Error; người ngoài và đối tượng
+// WO09-03: các thao tác của hợp đồng qua HTTP (13 gốc bất biến + phụ lục D17 downloadExportFile, tổng 14/14).
+// Kiểm: operationId, method và đường dẫn khớp với OpenAPI gốc + phụ lục; lỗi có đúng hình dạng Error; người ngoài và đối tượng
 // không tồn tại nhận cùng một phản hồi; luồng case, người tham gia và grant đi đúng quy tắc của cơ sở dữ liệu.
 // Hợp đồng chưa có endpoint mời người tham gia và hoàn tất tải lên, nên các bước đó chuẩn bị qua hàm DB.
 const SPEC = new URL('../../docs/spec/AFTERVIA_AZ_2026-10-31/engineering/03_API_CONTRACT.openapi.yaml', import.meta.url);
+const ADDENDUM_D17 = new URL('../../docs/plan/contracts/03_API_CONTRACT_ADDENDUM_D17.openapi.yaml', import.meta.url);
 const SECRET = ['local', 'test', 'signing', 'material', '0005'].join('-');
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const UNKNOWN_ID = '00000000-0000-4000-8000-0000000000fb';
@@ -178,8 +179,14 @@ describe('WO09-03 HTTP contract: contract operations, one error shape, case and 
     await stopHarness(h);
   });
 
-  it('contract parity: the route table names the same operations, methods and paths as the OpenAPI contract', () => {
-    const spec = operationsIn(readFileSync(SPEC, 'utf8')).sort(byOperation);
+  it('contract parity: the route table names the same operations, methods and paths as the OpenAPI contract and approved D17 addendum', () => {
+    const baseSpec = operationsIn(readFileSync(SPEC, 'utf8'));
+    const d17Addendum = operationsIn(readFileSync(ADDENDUM_D17, 'utf8'));
+    expect(baseSpec).toHaveLength(13);
+    expect(d17Addendum).toHaveLength(1);
+    const baseIds = new Set(baseSpec.map((o) => o.operationId));
+    for (const op of d17Addendum) expect(baseIds.has(op.operationId)).toBe(false);
+    const spec = [...baseSpec, ...d17Addendum].sort(byOperation);
     const table = CONTRACT_ROUTES.map((r) => ({ operationId: r.operationId, method: r.method, path: r.path })).sort(byOperation);
     expect(spec).toHaveLength(table.length);
     expect(table).toEqual(spec);

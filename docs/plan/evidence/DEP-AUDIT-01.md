@@ -48,3 +48,11 @@
 - Mục "Chưa xác định" ở trên đã được đo. Bundle Android dựng được sau khi sửa Metro (xem `docs/plan/evidence/MOBILE-BUNDLE-01.md`). Sourcemap của bundle có 1084 nguồn. Không có nguồn nào từ `picomatch`, `minimatch`, `glob`, `tinyglobby`, `micromatch`, `jest-util`, `@expo/metro-config` hay `metro`. Chuỗi lỗ hổng chỉ nằm trong công cụ build, không nằm trong JS của ứng dụng.
 - Đo trên Android. iOS dùng cùng mã JS nhưng chưa được đo.
 - Cập nhật này làm rõ lựa chọn (b) ngoại lệ có thời hạn trong `10_NEEDS_FROM_OWNER.md` mục 2.8. Quyết định vẫn thuộc chủ dự án. Task này vẫn BLOCKED cho đến khi có quyết định hoặc bản vá upstream.
+
+## Cập nhật 15/12/2026 — ĐÓNG (DONE)
+
+- Điều kiện mở lại ở mục trên đã đạt toàn bộ sau khi lockfile được vá (commit `9ffaae1`) và `check:bundle` được khôi phục cùng ngày 15/12/2026:
+  - `npm audit --omit=dev --audit-level=high`: **exit 0** (0 critical, 0 high, còn 4 moderate dưới ngưỡng high; không nới cổng).
+  - `npm run check:mobile-bundle`: **exit 0** (2.871.690 bytes, 4/4 markers; đã đưa vào `verify` theo `D20 = a`).
+  - `npm run gate:local` (`verify` + `audit` + `e2e:web`): **exit 0** (Vitest 709 pass / 1 skipped, `bundle` 69/69, `e2e:web` 15/15 bước đạt).
+- Chi tiết bằng chứng: `docs/plan/evidence/GATE-SYNC-2026-12-15.md`.

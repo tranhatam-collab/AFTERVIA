@@ -6,8 +6,8 @@
 // chứng minh bằng một lần bundle thật. Script này bundle, rồi xác nhận các chuỗi đặc trưng của mã mới có
 // trong bundle, để một module bị rớt khỏi bundle không lọt qua.
 //
-// Không nằm trong `npm run verify`: thêm một bước vào cổng là quyết định phạm vi, cần chủ dự án duyệt.
-// Chạy riêng: `npm run check:mobile-bundle`. Thêm chuỗi kiểm bằng `--require=<chuỗi>` (lặp được).
+// Đã đưa vào `npm run verify` theo quyết định D20 (phương án a) ngày 15/12/2026.
+// Vẫn chạy riêng được bằng `npm run check:mobile-bundle`. Thêm chuỗi kiểm bằng `--require=<chuỗi>` (lặp được).
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';

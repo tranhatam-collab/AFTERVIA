@@ -7,7 +7,7 @@ import { createPool } from '../../services/api/src/db/session';
 import { createHttpServer } from '../../services/api/src/http/app';
 import { connect, resetTestDatabase } from '../support/db';
 
-// WO10-03a (T24) qua HTTP: xuất gói chỉ có phạm vi của người gọi. Tải gói chưa có trong đặc tả nên không kiểm ở đây.
+// WO10-03a (T24) và D17 phương án 1 qua HTTP: xuất gói chỉ có phạm vi của người gọi và tải tệp bằng phiên của chủ gói.
 // Dữ liệu tổng hợp. Phạm vi được store_export kiểm khi lưu; test này kiểm đường HTTP đi qua đúng phạm vi đó.
 const SECRET = ['local', 'test', 'signing', 'material', '1003'].join('-');
 const USERS = {
@@ -128,18 +128,28 @@ describe('WO10-03a exports over HTTP: only the caller items, one job per request
     expect((await api(h.url, 'GET', `/v1/jobs/${UNKNOWN_JOB}`, tokens.aOwner)).status).toBe(404);
   });
 
-  it('D17 the owner downloads an export file with the session; bytes match the stored sha256', async () => {
+  it('D17 the owner downloads an export file with the session; bytes match the stored sha256 and audit is recorded', async () => {
     const res = await fetch(`${h.url}/v1/exports/${jobA}/files/items.json`, {
       headers: { authorization: `Bearer ${tokens.aOwner}` },
     });
     expect(res.status).toBe(200);
     expect(res.headers.get('content-disposition')).toContain('items.json');
     expect(res.headers.get('cache-control')).toBe('no-store');
+    expect(res.headers.get('x-content-type-options')).toBe('nosniff');
     const text = await res.text();
     const admin = await connect();
     try {
       const row = (await admin.query('select sha256 from public.export_files where job_id = $1 and path = $2', [jobA, 'items.json'])).rows[0];
       expect(createHash('sha256').update(text, 'utf8').digest('hex')).toBe(row.sha256 as string);
+      const audit = (
+        await admin.query(
+          "select actor_user_id, object_type, details from public.audit_events where action = 'export.download' and object_id = $1 order by occurred_at desc limit 1",
+          [jobA],
+        )
+      ).rows[0];
+      expect(audit?.actor_user_id).toBe(USERS.aOwner);
+      expect(audit?.object_type).toBe('export_job');
+      expect(audit?.details).toMatchObject({ path: 'items.json', via: 'session' });
     } finally {
       await admin.end();
     }
@@ -162,5 +172,17 @@ describe('WO10-03a exports over HTTP: only the caller items, one job per request
     const unknown = await api(h.url, 'GET', `/v1/exports/${UNKNOWN_JOB}/files/items.json`, tokens.aOwner);
     expect(unknown.status).toBe(404);
     expect(unknown.json.code).toBe('not_found');
+  });
+
+  it('D17 an expired export body cannot be downloaded even by its owner', async () => {
+    const admin = await connect();
+    try {
+      await admin.query("update public.export_bodies set expires_at = now() - interval '1 second' where job_id = $1 and path = 'manifest.json'", [jobA]);
+    } finally {
+      await admin.end();
+    }
+    const expired = await api(h.url, 'GET', `/v1/exports/${jobA}/files/manifest.json`, tokens.aOwner);
+    expect(expired.status).toBe(404);
+    expect(expired.json.code).toBe('not_found');
   });
 });
