@@ -1,5 +1,11 @@
 # Groundstead — Trạng thái vòng lặp
 
+## Cập nhật 13/12/2026 — vòng tối đa phần máy
+
+- **GS-115 DONE** — `tools/build/pack-keys.mjs` + `docs/evidence/GS-115.md`: sinh cặp Ed25519 in 1 lần ra terminal, không ghi đĩa. Đã chứng minh E2E: build với cặp khóa mới → `postbuild: offline pack en/vi … signed`, `sw.js trusted key set`. Owner chỉ cần chạy script, đặt 2 biến môi trường trên host rồi rebuild (GS-H12).
+- Backlog: 87 task. `decide` → **STOP_STUCK** — mọi task AUTO còn lại sau `GS-G1-GO`. Toàn bộ việc máy làm được đã xong; chỉ còn các mục HUMAN/WAITING_HUMAN (xem báo cáo vòng).
+- Verify: 289 node + 6 production tests, scans sạch, content 40 thẻ.
+
 ## Cập nhật 08/12/2026 — nhánh G1 candidate (groundstead/g1-candidate-2026-12-04)
 
 - L0 đã GO và live (GS-082 DONE, GS-H02/H03 DONE) — production `groundstead.iai.one` phục vụ landing L0 đã duyệt.

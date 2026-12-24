@@ -5,7 +5,7 @@
     "builder": "Claude Code (vòng lặp send_later, một writer). Quyết định D-01..D-04 ở docs/plan/03_DECISIONS.md",
     "generated_on": "2026-11-06",
     "iteration_budget": 100,
-    "iterations_used": 37,
+    "iterations_used": 38,
     "note": "Vòng lặp chỉ bắt đầu AUTO, AUTO_PREP, AUTO_EXT. HUMAN luôn WAITING_HUMAN. Thứ tự trong mảng là thứ tự ưu tiên."
   },
   "tasks": [
@@ -1578,6 +1578,24 @@
       ],
       "started_at": "2026-12-08T08:53:52.629Z",
       "finished_at": "2026-12-08T08:54:01.376Z"
+    },
+    {
+      "id": "GS-115",
+      "wo": "GS-115",
+      "gate": "G1",
+      "kind": "AUTO",
+      "title": "Công cụ sinh cặp khóa Ed25519 cho gói offline (GS-H12/D-30): tools/build/pack-keys.mjs in hướng dẫn đặt GROUNDSTEAD_PACK_PRIVATE_KEY (secret) và NEXT_PUBLIC_GROUNDSTEAD_PACK_PUBLIC_KEY (env build) — không ghi khóa ra đĩa, không commit; kèm runbook trong docs",
+      "deps": [],
+      "acceptance": [
+        "GT07"
+      ],
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "docs/evidence/GS-115.md"
+      ],
+      "started_at": "2026-12-24T17:45:48.278Z",
+      "finished_at": "2026-12-24T17:46:49.513Z"
     }
   ]
 }
