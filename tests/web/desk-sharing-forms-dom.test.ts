@@ -170,6 +170,50 @@ describe('WO10-03f Web Desk sharing forms in a DOM: one request per submit, lock
     expect(container.textContent).toContain(`Đã tạo gói xuất ${JOB}. Trạng thái: Đã xong.`);
   });
 
+  function buttonNamed(text: string): HTMLButtonElement | undefined {
+    return Array.from(container.querySelectorAll('button')).find((b) => b.textContent === text);
+  }
+
+  it('T24 after an export each of the five files can be fetched, and the only link is the blob to save', async () => {
+    const fetchMock = vi.fn((url: string, _init?: RequestInit) =>
+      Promise.resolve(url.endsWith('/v1/exports') ? jsonResponse(200, { id: JOB, status: 'succeeded' }) : new Response('[]', { status: 200 })),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    const revoke = vi.fn();
+    let blobs = 0;
+    vi.stubGlobal('URL', Object.assign(class extends URL {}, { createObjectURL: () => `blob:desk-${(blobs += 1)}`, revokeObjectURL: revoke }));
+    await render();
+    expect(buttonNamed('Tải items.json')).toBeUndefined();
+    await submit(2);
+    expect(container.querySelector('a')).toBeNull();
+    for (const file of ['items.json', 'items.csv', 'granted_documents.json', 'granted_documents.csv', 'manifest.json']) {
+      await act(async () => {
+        buttonNamed(`Tải ${file}`)?.click();
+      });
+      expect(fetchMock.mock.calls.at(-1)?.[0]).toBe(`${BASE}/v1/exports/${JOB}/files/${file}`);
+      const links = container.querySelectorAll('a');
+      expect(links).toHaveLength(1);
+      expect(links[0]?.getAttribute('href')).toBe(`blob:desk-${blobs}`);
+      expect(links[0]?.getAttribute('download')).toBe(file);
+    }
+    // Mỗi tệp mới thu hồi bản trước đó trong bộ nhớ.
+    expect(revoke.mock.calls.map((c) => c[0])).toEqual(['blob:desk-1', 'blob:desk-2', 'blob:desk-3', 'blob:desk-4']);
+  });
+
+  it('T24 an expired package says so and offers nothing to save', async () => {
+    const fetchMock = vi.fn((url: string, _init?: RequestInit) =>
+      Promise.resolve(url.endsWith('/v1/exports') ? jsonResponse(200, { id: JOB, status: 'succeeded' }) : jsonResponse(404, { code: 'not_found' })),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    await render();
+    await submit(2);
+    await act(async () => {
+      buttonNamed('Tải manifest.json')?.click();
+    });
+    expect(container.textContent).toContain('Gói đã hết hạn hoặc không thuộc tài khoản này');
+    expect(container.querySelector('a')).toBeNull();
+  });
+
   it('T38 an export retried after a failure reuses its key, and the press after a success gets a new key', async () => {
     let calls = 0;
     const fetchMock = vi.fn((_url: string, _init?: RequestInit) => {

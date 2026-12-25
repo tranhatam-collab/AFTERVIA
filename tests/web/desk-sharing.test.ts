@@ -1,6 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import type { ActionOptions } from '../../apps/web/src/actions';
-import { grantDocument, grantPath, grantsPath, requestExport, revokeGrant, type NewGrant } from '../../apps/web/src/sharing';
+import {
+  EXPORT_FILES,
+  downloadExportFile,
+  exportFilePath,
+  grantDocument,
+  grantPath,
+  grantsPath,
+  requestExport,
+  revokeGrant,
+  type ExportFile,
+  type NewGrant,
+} from '../../apps/web/src/sharing';
 
 // WO10-03c: chia tài liệu và xuất gói qua lớp yêu cầu của Desk (T38). Dữ liệu tổng hợp; fetch giả ghi lại mọi yêu cầu.
 const BASE = 'https://desk.test.invalid';
@@ -115,5 +126,40 @@ describe('WO10-03c Web Desk sharing and export: fixed paths, one send per call, 
       kind: 'conflict',
       code: 'invalid_state',
     });
+  });
+
+  it('T38 a download path is built only from a UUID job and one of the five known files', () => {
+    expect(EXPORT_FILES).toHaveLength(5);
+    expect(exportFilePath(GRANT, 'items.json')).toBe(`/v1/exports/${GRANT}/files/items.json`);
+    for (const [job, file] of [['x', 'items.json'], [GRANT, '../jobs'], [GRANT, 'items.json/..'], [GRANT, 'https://evil.test.invalid'], [`${GRANT}/`, 'items.csv']] as const) {
+      expect(exportFilePath(job, file)).toBeNull();
+    }
+  });
+
+  it('T24 a download is one GET with the token in the header only, and returns the bytes unchanged', async () => {
+    const calls: Recorded[] = [];
+    const result = await downloadExportFile(options(fakeFetch(200, { items: ['Máy giặt'] }, calls)), GRANT, 'items.json');
+    expect(result.kind).toBe('success');
+    expect(result.kind === 'success' ? await result.value.text() : '').toBe('{"items":["Máy giặt"]}');
+    expect(calls).toHaveLength(1);
+    expect(calls[0]?.url).toBe(`${BASE}/v1/exports/${GRANT}/files/items.json`);
+    const init = calls[0]?.init as { method: string; headers: Record<string, string> };
+    expect(init.method).toBe('GET');
+    expect(init.headers.authorization).toBe('Bearer token-ok');
+  });
+
+  it('T24 a refused, failed or offline download never reports success, and nothing is sent without a token or a valid name', async () => {
+    const calls: Recorded[] = [];
+    expect(await downloadExportFile(options(fakeFetch(404, { code: 'not_found' }, calls)), GRANT, 'items.csv')).toEqual({ kind: 'denied' });
+    expect(await downloadExportFile(options(fakeFetch(500, null, calls)), GRANT, 'items.csv')).toEqual({ kind: 'error' });
+    const broken = (async () => {
+      throw new TypeError('network');
+    }) as typeof fetch;
+    expect(await downloadExportFile(options(broken, 'token-ok', false), GRANT, 'items.csv')).toEqual({ kind: 'offline' });
+    expect(await downloadExportFile(options(broken), GRANT, 'items.csv')).toEqual({ kind: 'error' });
+    const unsent: Recorded[] = [];
+    expect(await downloadExportFile(options(fakeFetch(200, {}, unsent), null), GRANT, 'items.csv')).toEqual({ kind: 'denied' });
+    expect(await downloadExportFile(options(fakeFetch(200, {}, unsent)), GRANT, '../jobs' as ExportFile)).toEqual({ kind: 'invalid' });
+    expect(unsent).toHaveLength(0);
   });
 });

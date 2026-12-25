@@ -73,3 +73,17 @@ plans của tài khoản. Hai câu hỏi cho chủ dự án khi mở trang đó:
 1. Tháng 11 đã dùng bao nhiêu phút Actions, hạn mức còn lại, spending limit đặt ở đâu?
 2. Có sự kiện nào (hết hạn mức, thanh toán, đổi cài đặt) khớp mốc 10/11 ~16:50 UTC (bắt đầu
    lỗi) và mốc trước 13/11 01:38 UTC (chạy lại)? Trả lời được là đóng H1–H4.
+
+## Phụ lục 25/12/2026 — nguyên nhân CI dừng đã rõ
+
+Annotation của GitHub trên chính các job không khởi động (đọc qua `check-runs/{id}/annotations`): [V]
+
+| Đợt | Run đã đọc | Annotation |
+|---|---|---|
+| 10–11/11 | 42870398639 | "The job was not started because an Actions budget is preventing further use." |
+| Từ 15/12 | 51736373927 (25/12) | "The job was not started because your account is locked due to a billing issue." |
+
+- **H1 được xác nhận** cho đợt tháng 11: ngân sách Actions chặn job. H2, H3 và H4 không cần để giải thích đợt đó.
+- Đợt tháng 12 là nguyên nhân khác: cả tài khoản bị khóa vì thanh toán. Chỉ chủ tài khoản gỡ được.
+- Repo hiện ở chế độ `public` (đọc qua API 25/12). Dòng "Repo này là private" ở mục hạn mức phía trên đã cũ.
+- Số tiền và số phút đã dùng vẫn chưa biết. [U]

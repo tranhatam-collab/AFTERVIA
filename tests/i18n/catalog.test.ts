@@ -134,6 +134,13 @@ describe('WO07-04 Vietnamese and English messages, dates and money', () => {
       'desk.export.submit',
       'desk.export.created',
       'desk.export.status.succeeded',
+      // D17: tải từng tệp của gói xuất trên Desk.
+      'desk.export.files.heading',
+      'desk.export.download',
+      'desk.export.ready',
+      'desk.export.save',
+      'desk.export.unavailable',
+      'desk.export.downloadFailed',
       // WO11-03: màn Quyền riêng tư (xuất, chia sẻ, xóa tài khoản) trên web và di động.
       'privacy.heading',
       'privacy.intro',
@@ -175,7 +182,7 @@ describe('WO07-04 Vietnamese and English messages, dates and money', () => {
     expect(new Set(required)).toEqual(new Set(Object.keys(vi)));
     for (const key of required) {
       for (const locale of LOCALES) {
-        expect(t(locale, key, { actor: 'Hà', source: 'Hóa đơn', id: 'x', status: 'Nháp', version: 1, count: 2 })).not.toBe('');
+        expect(t(locale, key, { actor: 'Hà', source: 'Hóa đơn', id: 'x', status: 'Nháp', version: 1, count: 2, file: 'items.json' })).not.toBe('');
       }
     }
   });

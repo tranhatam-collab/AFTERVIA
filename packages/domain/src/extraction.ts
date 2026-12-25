@@ -5,7 +5,7 @@
 //  - Trường null phải có lý do: warnings chứa "missing:<trường>" hoặc "ambiguous:<trường>".
 //  - Giá trị khác null phải có source_text (không có nguồn thì coi là bịa).
 //  - Mô hình không được tự xác nhận: review_status phải là NEEDS_REVIEW.
-import Ajv2020 from 'ajv/dist/2020';
+import Ajv2020, { type ValidateFunction } from 'ajv/dist/2020';
 import addFormats from 'ajv-formats';
 import { EXTRACTION_SCHEMA } from './extraction-schema';
 
@@ -43,9 +43,17 @@ export function isIso4217(code: string): boolean {
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const NUMERIC_DATE = /^(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{4}))?$/;
 
-const ajv = new Ajv2020({ allErrors: true, strict: false });
-addFormats(ajv);
-const validateSchema = ajv.compile(EXTRACTION_SCHEMA);
+// ajv sinh mã bằng new Function. Biên dịch ở lần dùng đầu, không phải khi nạp module: Web Desk nạp gói này dưới CSP
+// không có unsafe-eval, nên sinh mã khi nạp làm cả trang trắng (E2E-WEB-03).
+let compiled: ValidateFunction | null = null;
+function schemaValidator(): ValidateFunction {
+  if (compiled === null) {
+    const ajv = new Ajv2020({ allErrors: true, strict: false });
+    addFormats(ajv);
+    compiled = ajv.compile(EXTRACTION_SCHEMA);
+  }
+  return compiled;
+}
 
 function isoFrom(year: number, month: number, day: number): string | null {
   const date = new Date(Date.UTC(year, month - 1, day));
@@ -78,6 +86,7 @@ export function validateExtraction(
   raw: unknown,
   options: { expectedDocumentId: string; locale?: ExtractionLocale | null },
 ): ExtractionCheck {
+  const validateSchema = schemaValidator();
   if (!validateSchema(raw)) {
     const errors = (validateSchema.errors ?? []).map((e) => `schema ${e.instancePath || '/'} ${e.message ?? ''}`.trim());
     return { ok: false, errors };

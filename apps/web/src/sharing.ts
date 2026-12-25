@@ -1,10 +1,18 @@
 // Chia tài liệu (grant) và xuất gói qua HTTP cho Web Desk (WO10-03c). Cùng quy tắc với actions.ts:
 // đường dẫn cố định, id kiểm UUID trước khi dựng URL, một lần gửi không thử lại, phản hồi kiểm hình dạng trước khi dùng.
-// Máy chủ chưa khử trùng việc cấp grant theo khóa, nên Desk không tự gửi lại. Gói xuất chưa có đường tải (HUM-WO10-03a).
+// Máy chủ chưa khử trùng việc cấp grant theo khóa, nên Desk không tự gửi lại. Gói xuất tải từng tệp bằng phiên (D17).
 import { failureOf, isIdempotencyKey, isUuid, send, type ActionOptions, type ActionResult } from './actions';
-import { classifyStatus } from './state';
+import { classifyStatus, networkFailure } from './state';
 
 export const EXPORTS_PATH = '/v1/exports';
+
+// Năm tệp của mọi gói xuất, đúng danh sách máy chủ cho phép (phụ lục hợp đồng D17). Tên tệp không bao giờ lấy từ dữ liệu.
+export const EXPORT_FILES = ['items.json', 'items.csv', 'granted_documents.json', 'granted_documents.csv', 'manifest.json'] as const;
+export type ExportFile = (typeof EXPORT_FILES)[number];
+
+export function exportFilePath(jobId: string, file: string): string | null {
+  return isUuid(jobId) && (EXPORT_FILES as readonly string[]).includes(file) ? `${EXPORTS_PATH}/${jobId}/files/${file}` : null;
+}
 
 export function grantsPath(caseId: string): string | null {
   return isUuid(caseId) ? `/v1/cases/${caseId}/grants` : null;
@@ -75,7 +83,7 @@ export async function revokeGrant(options: ActionOptions, caseId: string, grantI
 }
 
 // Tạo gói xuất: POST /v1/exports với khóa idempotency do người gọi cấp. Gói chỉ chứa món của người gọi (máy chủ kiểm).
-// Chưa có đường tải gói: mã truy cập không được trả ra (HUM-WO10-03a).
+// Tải gói đi qua downloadExportFile; mã truy cập một lần của fetch_export_file không được trả ra.
 export async function requestExport(options: ActionOptions, idempotencyKey: string): Promise<ActionResult<ExportResult>> {
   if (!isIdempotencyKey(idempotencyKey)) return { kind: 'invalid' };
   const sent = await send(options, 'POST', EXPORTS_PATH, {}, idempotencyKey);
@@ -83,4 +91,21 @@ export async function requestExport(options: ActionOptions, idempotencyKey: stri
   if (classifyStatus(sent.status) !== 'success') return failureOf(sent.status, sent.body);
   const id = idWithStatus(sent.body, 'succeeded');
   return id === null ? { kind: 'error' } : { kind: 'success', value: { id, status: 'succeeded' } };
+}
+
+// Tải một tệp của gói bằng phiên hiện tại (D17, phương án 1). Token chỉ nằm trong header, không vào URL.
+// Máy chủ kiểm chủ gói và hạn 24 giờ ở mỗi lần tải; 401, 403 và 404 cùng là denied. Một lần gửi, không thử lại.
+export async function downloadExportFile(options: ActionOptions, jobId: string, file: ExportFile): Promise<ActionResult<Blob>> {
+  const path = exportFilePath(jobId, file);
+  if (path === null) return { kind: 'invalid' };
+  if (options.token === null) return { kind: 'denied' };
+  try {
+    // Gọi qua biến, như send(): fetch của trình duyệt không chấp nhận this khác window.
+    const call = options.fetchImpl;
+    const response = await call(`${options.base}${path}`, { method: 'GET', headers: { authorization: `Bearer ${options.token}` } });
+    if (classifyStatus(response.status) !== 'success') return failureOf(response.status, null);
+    return { kind: 'success', value: await response.blob() };
+  } catch {
+    return networkFailure(options.online) === 'offline' ? { kind: 'offline' } : { kind: 'error' };
+  }
 }

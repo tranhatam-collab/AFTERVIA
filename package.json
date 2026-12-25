@@ -17,7 +17,7 @@
     "check:mobile-bundle": "node tools/checks/mobile-bundle.mjs",
     "db:migrate": "node tools/db/migrate.mjs",
     "api:local": "node tools/dev/api-local.mjs",
-    "e2e:web": "node tools/e2e/web-e2e.mjs",
+    "e2e:web": "node tools/e2e/web-e2e.mjs && node tools/e2e/desk-paths-e2e.mjs && node tools/e2e/landing-e2e.mjs",
     "loop": "node tools/loop/backlog.mjs",
     "build:landing": "node apps/landing/build.mjs",
     "build:web": "vite build --config apps/web/vite.config.ts",

@@ -5,7 +5,7 @@
     "builder": "Claude Code trong repo này (DEC-ENG-01). Wron không được dùng trong vòng lặp này.",
     "generated_on": "2026-10-31",
     "iteration_budget": 126,
-    "iterations_used": 76,
+    "iterations_used": 78,
     "note": "Vòng lặp chỉ bắt đầu AUTO/AUTO_PREP. HUMAN, DEVICE, INFRA luôn WAITING_HUMAN. Không dùng dữ liệu thật, không production, không thanh toán live.",
     "budget_history": [
       {
@@ -2205,6 +2205,61 @@
       ],
       "started_at": "2026-11-17T17:59:21.602Z",
       "finished_at": "2026-11-17T18:02:52.336Z"
+    },
+    {
+      "id": "E2E-WEB-03",
+      "wo": "E2E",
+      "gate": "P0",
+      "kind": "AUTO",
+      "title": "E2E Chromium cho Desk: bản production dưới CSP thật, bàn phím, mất phản hồi, ngoại tuyến, từ chối quyền, vòng đời case, thu hồi quyền, tải gói xuất D17, phiên cũ khi xóa tài khoản, axe",
+      "deps": [
+        "E2E-WEB-02"
+      ],
+      "acceptance": [
+        "T04",
+        "T06",
+        "T07",
+        "T08",
+        "T10",
+        "T17",
+        "T20",
+        "T24",
+        "T25",
+        "T32",
+        "T33",
+        "T38"
+      ],
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "docs/plan/evidence/E2E-WEB-03.md",
+        "npm run e2e:web exit 0 hai lượt (34 bước)",
+        "vitest 716 passed, 1 skipped"
+      ],
+      "started_at": "2026-12-25T06:05:47.486Z",
+      "finished_at": "2026-12-25T06:05:47.523Z"
+    },
+    {
+      "id": "E2E-LANDING-01",
+      "wo": "E2E",
+      "gate": "P0",
+      "kind": "AUTO",
+      "title": "E2E Chromium cho landing với đúng _headers: VI, EN, 404, liên kết, noindex, axe, không gọi máy chủ khác",
+      "deps": [
+        "WEB-01"
+      ],
+      "acceptance": [
+        "T32",
+        "T33"
+      ],
+      "status": "DONE",
+      "attempts": 1,
+      "evidence": [
+        "docs/plan/evidence/E2E-LANDING-01.md",
+        "node tools/e2e/landing-e2e.mjs exit 0 (5 bước)"
+      ],
+      "started_at": "2026-12-25T06:05:47.553Z",
+      "finished_at": "2026-12-25T06:05:47.585Z"
     }
   ]
 }

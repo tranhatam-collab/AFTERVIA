@@ -190,4 +190,19 @@ describe('WO10-01 Web Desk: states, escaping, and the request boundary', () => {
     walk(root);
     expect(offenders).toEqual([]);
   });
+
+  it('T38 the web source renders exactly one link, and its address is a blob made in the page', () => {
+    // Lưới ở trên bắt phép gán (.href =), không bắt thuộc tính JSX. D17 cần một liên kết để lưu tệp vừa tải,
+    // nên kiểm này chốt: chỉ một href={...} trong mã web, giá trị là saved.url, và saved.url chỉ đến từ createObjectURL.
+    const root = fileURLToPath(new URL('../../apps/web/src', import.meta.url));
+    const attributes: string[] = [];
+    for (const name of readdirSync(root)) {
+      if (!name.endsWith('.tsx')) continue;
+      const source = readFileSync(join(root, name), 'utf8');
+      for (const found of source.match(/\b(?:href|src|srcSet|action|formAction|xlinkHref)\s*=\s*(?:\{[^}]*\}|"[^"]*")/g) ?? []) attributes.push(`${name}: ${found}`);
+    }
+    expect(attributes).toEqual(['SharingForms.tsx: href={saved.url}']);
+    const sharing = readFileSync(join(root, 'SharingForms.tsx'), 'utf8');
+    expect(sharing.match(/setSaved\([^;]*\);/g)).toEqual(['setSaved({ file, url: URL.createObjectURL(result.value) });', 'setSaved(null);']);
+  });
 });

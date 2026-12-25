@@ -1,10 +1,10 @@
 // Điều khiển chia tài liệu, thu hồi quyền và tạo gói xuất của Web Desk (WO10-03f), qua lớp yêu cầu của sharing.ts.
-// Nút bị khóa khi đang gửi; khóa idempotency giữ cho lần gửi lại đúng nội dung cũ. Không dựng liên kết từ dữ liệu.
+// Nút bị khóa khi đang gửi; khóa idempotency giữ cho lần gửi lại đúng nội dung cũ. Không dựng liên kết từ dữ liệu máy chủ.
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { t, type Locale, type MessageKey } from '@aftervia/i18n';
 import type { ActionOptions, ActionResult, CaseSummary } from './actions';
 import { failureKey, keyFor, type PendingKey } from './forms';
-import { grantDocument, requestExport, revokeGrant } from './sharing';
+import { EXPORT_FILES, downloadExportFile, grantDocument, requestExport, revokeGrant, type ExportFile } from './sharing';
 import { checkGrant, checkRevoke, localInput, type GrantFormValues, type RevokeFormValues } from './sharing-forms';
 
 interface Notice {
@@ -181,12 +181,74 @@ function RevokeForm({ locale, base, token, activeCase }: Shared) {
   );
 }
 
+interface SavedFile {
+  file: ExportFile;
+  url: string;
+}
+
+// Năm nút tải của gói vừa tạo (D17). Tải xong thì hiện một liên kết để lưu tệp. Địa chỉ của liên kết luôn là blob:
+// do URL.createObjectURL tạo trong trang này, không bao giờ là chuỗi từ máy chủ; tên tệp lấy từ danh sách cố định.
+// Gói hết hạn sau 24 giờ hoặc không thuộc tài khoản này thì có câu riêng.
+function ExportFiles({ locale, base, token, jobId }: { locale: Locale; base: string; token: string | null; jobId: string }) {
+  const headingId = useId();
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<Notice | null>(null);
+  const [saved, setSaved] = useState<SavedFile | null>(null);
+  const inFlight = useRef(false);
+
+  // Bản cũ trong bộ nhớ được thu hồi khi có tệp khác hoặc khi rời màn hình.
+  useEffect(() => {
+    if (saved === null) return;
+    return () => URL.revokeObjectURL(saved.url);
+  }, [saved]);
+
+  async function download(file: ExportFile) {
+    if (inFlight.current) return;
+    inFlight.current = true;
+    setBusy(true);
+    const result = await downloadExportFile(optionsFor(base, token), jobId, file);
+    inFlight.current = false;
+    setBusy(false);
+    if (result.kind === 'success') {
+      setSaved({ file, url: URL.createObjectURL(result.value) });
+      setNotice({ tone: 'status', text: t(locale, 'desk.export.ready', { file }) });
+      return;
+    }
+    setSaved(null);
+    // Tải không ghi gì trên case hay món đồ, nên lỗi ở đây không dùng câu "có thể đã được ghi".
+    if (result.kind === 'offline') setNotice(failureNotice(locale, result));
+    else setNotice({ tone: 'alert', text: t(locale, result.kind === 'denied' ? 'desk.export.unavailable' : 'desk.export.downloadFailed') });
+  }
+
+  return (
+    <div role="group" aria-labelledby={headingId}>
+      <h3 id={headingId}>{t(locale, 'desk.export.files.heading')}</h3>
+      <div className="export-files">
+        {EXPORT_FILES.map((file) => (
+          <button key={file} type="button" disabled={busy} onClick={() => void download(file)}>
+            {t(locale, 'desk.export.download', { file })}
+          </button>
+        ))}
+      </div>
+      <NoticeLine notice={notice} />
+      {saved === null ? null : (
+        <p>
+          <a className="save-file" href={saved.url} download={saved.file}>
+            {t(locale, 'desk.export.save', { file: saved.file })}
+          </a>
+        </p>
+      )}
+    </div>
+  );
+}
+
 // Gói xuất không có trường nhập. Khóa idempotency được giữ cho lần gửi lại sau lỗi; thành công thì lần bấm sau cấp khóa mới.
 function ExportForm({ locale, base, token }: { locale: Locale; base: string; token: string | null }) {
   const headingId = useId();
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
   const [pending, setPending] = useState<PendingKey | null>(null);
+  const [jobId, setJobId] = useState<string | null>(null);
   const inFlight = useRef(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -201,6 +263,7 @@ function ExportForm({ locale, base, token }: { locale: Locale; base: string; tok
     setBusy(false);
     if (result.kind === 'success') {
       setPending(null);
+      setJobId(result.value.id);
       setNotice({ tone: 'status', text: t(locale, 'desk.export.created', { id: result.value.id, status: t(locale, 'desk.export.status.succeeded') }) });
       return;
     }
@@ -217,6 +280,7 @@ function ExportForm({ locale, base, token }: { locale: Locale; base: string; tok
         </button>
       </form>
       <NoticeLine notice={notice} />
+      {jobId === null ? null : <ExportFiles key={jobId} locale={locale} base={base} token={token} jobId={jobId} />}
     </section>
   );
 }
