@@ -109,6 +109,30 @@
           "HUM-LEGAL-DEL-01"
         ],
         "reason": "OD-08: chủ dự án duyệt trong chat 10/11/2026 (\"TÔI DUYỆT HẾT\") cho OD-03 và OD-08. Cổng pháp lý nằm ở đây, không còn chặn các task dev phía trước."
+      },
+      {
+        "at": "2026-12-25T19:23:06.826Z",
+        "id": "WO20-01",
+        "from": [
+          "WO16-01a",
+          "WO16-01b",
+          "WO17-01a",
+          "WO17-01b",
+          "HUM-LEGAL-DEL-01"
+        ],
+        "to": [
+          "WO16-01a",
+          "WO16-01b",
+          "WO17-01a",
+          "WO17-01b",
+          "HUM-LEGAL-DEL-01",
+          "GL-02",
+          "GL-03",
+          "GL-05",
+          "GL-07",
+          "GL-08"
+        ],
+        "reason": "Kế hoạch 12 (25/12/2026): cổng G4 không được qua khi thiếu màn tiếp nhận, web khách, đóng gói API, đăng nhập thật và bộ xóa dữ liệu"
       }
     ]
   },
@@ -1390,7 +1414,12 @@
         "WO16-01b",
         "WO17-01a",
         "WO17-01b",
-        "HUM-LEGAL-DEL-01"
+        "HUM-LEGAL-DEL-01",
+        "GL-02",
+        "GL-03",
+        "GL-05",
+        "GL-07",
+        "GL-08"
       ],
       "acceptance": [
         "T44"
@@ -2260,6 +2289,202 @@
       ],
       "started_at": "2026-12-25T06:05:47.553Z",
       "finished_at": "2026-12-25T06:05:47.585Z"
+    },
+    {
+      "id": "HUM-SUPA-01",
+      "wo": "GL",
+      "gate": "G2",
+      "kind": "INFRA",
+      "title": "Chủ dự án cho phép tạo project Supabase dev và staging cho AFTERVIA, xác nhận pháp nhân đứng tên (DEC03), đặt biến môi trường",
+      "deps": [],
+      "acceptance": [],
+      "status": "TODO",
+      "attempts": 0,
+      "evidence": []
+    },
+    {
+      "id": "HUM-HOST-01",
+      "wo": "GL",
+      "gate": "G2",
+      "kind": "INFRA",
+      "title": "Chủ dự án chọn nơi chạy API (kế hoạch 12, Q2) và mở tài khoản",
+      "deps": [],
+      "acceptance": [],
+      "status": "TODO",
+      "attempts": 0,
+      "evidence": []
+    },
+    {
+      "id": "GL-01",
+      "wo": "GL",
+      "gate": "P0",
+      "kind": "AUTO",
+      "title": "API: hàng chờ case theo tổ chức, danh sách case của khách, dòng thời gian, phân công và nhắc việc, nối các hàm DB đã có ở WO08-03",
+      "deps": [
+        "WO07-03",
+        "WO08-03"
+      ],
+      "acceptance": [
+        "T04",
+        "T06",
+        "T17"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "evidence": []
+    },
+    {
+      "id": "GL-02",
+      "wo": "GL",
+      "gate": "P0",
+      "kind": "AUTO",
+      "title": "Desk: màn tiếp nhận, trang case, nhóm; chọn từ danh sách thay cho gõ mã",
+      "deps": [
+        "GL-01"
+      ],
+      "acceptance": [
+        "T32",
+        "T33",
+        "T38"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "evidence": []
+    },
+    {
+      "id": "GL-03",
+      "wo": "GL",
+      "gate": "P0",
+      "kind": "AUTO",
+      "title": "Web cho khách: món đồ, mở case, theo dõi case, nhắc việc; chọn từ danh sách",
+      "deps": [
+        "GL-01"
+      ],
+      "acceptance": [
+        "T32",
+        "T33",
+        "T38"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "evidence": []
+    },
+    {
+      "id": "GL-04",
+      "wo": "GL",
+      "gate": "P0",
+      "kind": "AUTO",
+      "title": "Di động: màn Case, Nhắc việc và món đồ đọc từ máy chủ thay cho khung trống",
+      "deps": [
+        "GL-01"
+      ],
+      "acceptance": [
+        "T32",
+        "T33"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "evidence": []
+    },
+    {
+      "id": "GL-05",
+      "wo": "GL",
+      "gate": "P0",
+      "kind": "AUTO",
+      "title": "Đóng gói API: container, kiểm cấu hình lúc khởi động, tắt êm, chạy bằng vai trò aftervia_api, chế độ chỉ đọc khi có sự cố; chỉ build và kiểm cục bộ",
+      "deps": [],
+      "acceptance": [
+        "T05"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "evidence": []
+    },
+    {
+      "id": "GL-06",
+      "wo": "GL",
+      "gate": "P0",
+      "kind": "AUTO",
+      "title": "API kiểm token Supabase bằng khóa công khai (JWKS) sau một giao diện chung; bản HS256 giả lập chỉ còn ở local và test",
+      "deps": [],
+      "acceptance": [
+        "T03",
+        "T04"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "evidence": []
+    },
+    {
+      "id": "GL-07",
+      "wo": "GL",
+      "gate": "G2",
+      "kind": "AUTO_PREP",
+      "title": "Đăng nhập, làm mới phiên và đăng xuất thật trên web và di động, nối project Supabase dev với dữ liệu tổng hợp",
+      "deps": [
+        "GL-06",
+        "HUM-SUPA-01"
+      ],
+      "acceptance": [
+        "T03",
+        "T04"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "evidence": []
+    },
+    {
+      "id": "GL-08",
+      "wo": "GL",
+      "gate": "G2",
+      "kind": "AUTO_PREP",
+      "title": "Bộ thực thi xóa tài khoản theo danh mục luật sư đã duyệt; từ chối chạy khi còn bảng chưa quyết",
+      "deps": [
+        "HUM-LEGAL-DEL-01"
+      ],
+      "acceptance": [
+        "T25",
+        "T26"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "evidence": []
+    },
+    {
+      "id": "GL-09",
+      "wo": "GL",
+      "gate": "G2",
+      "kind": "AUTO_PREP",
+      "title": "Kho tệp riêng tư: tải lên, tải xuống, xóa cứng, nối bộ quét mã độc đã duyệt",
+      "deps": [
+        "HUM-SUPA-01",
+        "WO10-03d"
+      ],
+      "acceptance": [
+        "T09",
+        "T10"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "evidence": []
+    },
+    {
+      "id": "GL-10",
+      "wo": "GL",
+      "gate": "G2",
+      "kind": "AUTO_PREP",
+      "title": "Định danh gói và cấu hình build iOS, Android; không nộp lên cửa hàng ứng dụng",
+      "deps": [
+        "GL-04",
+        "GL-07"
+      ],
+      "acceptance": [
+        "T34",
+        "T35"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "evidence": []
     }
   ]
 }
