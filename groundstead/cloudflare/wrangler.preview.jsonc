@@ -1,0 +1,15 @@
+{
+  "name": "groundstead-preview",
+  "account_id": "f3f9e76222dcb488d5e303e29e8ba192",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "version_metadata": {
+    "binding": "CF_VERSION_METADATA"
+  },
+  "assets": {
+    "directory": "../out",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  }
+}
